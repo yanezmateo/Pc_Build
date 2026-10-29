@@ -1,0 +1,11 @@
+Categoria,Componente,Marca,Modelo,Especificaciones Clave,Consumo TDP (W),Tipo de Componente
+Procesador,CPU,AMD,Ryzen 7 7700,"8 Núcleos / 16 Hilos, 3.8 GHz Base / 5.3 GHz Boost, 32MB L3, Socket AM5, Zen 4",65 W,NUEVO (Upgrade)
+Placa Madre,Motherboard,Gigabyte,B650M Aorus Elite AX,"Micro-ATX, Socket AM5, VRM 12+2+2 fases, Wi-Fi 6E + BT, PCIe 5.0 M.2, 4x DDR5",40 W,NUEVO (Upgrade)
+Memoria RAM,RAM DDR5,Silicon Power / Corsair,Zenith RGB / Vengeance DDR5 32GB (2x16GB),"32 GB (2x16GB) DDR5 6000MHz CL30 (AMD EXPO), Dual Channel, 1.35V",10 W,NUEVO (Upgrade)
+Tarjeta Gráfica,GPU,AMD,Radeon RX 6800 XT,"16 GB GDDR6, 256-bit, RDNA 2, 72 CUs, Ray Tracing, 3x DP 1.4 / 1x HDMI 2.1",300 W,REUTILIZADO (Actual)
+Fuente de Poder,PSU,DeepCool,PN850M,"850W, Certificación 80 Plus Gold, Modular, ATX 3.1 / PCIe 5.1",Capacidad: 850W,REUTILIZADO (Actual)
+Almacenamiento,SSD M.2 NVMe,Samsung,990 EVO Plus,"NVMe M.2 2280 PCIe 4.0 x4 / PCIe 5.0 x2, hasta 7250 MB/s lectura",6 W,REUTILIZADO (Actual)
+Gabinete,Chasis,Gigabyte,C102 Glass Mesh,"Mid Tower, Frontal Mesh alto flujo, Vidrio templado lateral, GPU hasta 410mm",5 W,REUTILIZADO (Actual)
+Refrigeración CPU,Cooler Aire,ID-Cooling,SE-214-XT Black,"Torre simple, 4 heatpipes cobre, fan 120mm PWM ARGB (compatible AM5 nativo)",5 W,REUTILIZADO (Actual)
+Ventilación Chasis,Fans Gabinete,Configuración 7x Fans,"3x 120mm frontales IN, 3x 120mm superiores OUT, 1x 120mm trasero OUT",15 W,REUTILIZADO (Actual)
+Protección Eléctrica,UPS / Regulador,Recomendado,UPS 1000VA - 1500VA,"Protección AVR contra picos, sobretensiones y apagados por red sin tierra",N/A,RECOMENDADO VITAL

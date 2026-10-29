@@ -1,0 +1,10 @@
+Categoria,Componente,Marca,Modelo,Especificaciones Clave,Consumo TDP (W),Estado
+Procesador,CPU,AMD,Ryzen 7 5800XT,"8 Núcleos / 16 Hilos, 3.8 GHz Base / 4.8 GHz Boost, 32MB L3, Socket AM4",105 W,Confirmado
+Placa Madre,Motherboard,Gigabyte,B550M Aorus Elite AX,"Micro-ATX, Socket AM4, Chipset B550, Wi-Fi 6E + Bluetooth, 2x M.2 PCIe 4.0, 4x DDR4",35 W,Confirmado
+Tarjeta Gráfica,GPU,AMD,Radeon RX 6800 XT,"16 GB GDDR6, 256-bit, RDNA 2, 72 CUs, Ray Tracing, 3x DP 1.4 / 1x HDMI 2.1",300 W,Confirmado
+Memoria RAM,RAM DDR4,Silicon Power,Zenith RGB DDR4 32GB (2x16GB),"32 GB (2x16GB) DDR4 3600MHz CL18, RGB, Dual Channel, XMP 2.0",8 W,Confirmado
+Fuente de Poder,PSU,DeepCool,PN850M,"850W, Certificación 80 Plus Gold, Modular, ATX 3.1 / PCIe 5.1",Capacidad: 850W,Confirmado
+Almacenamiento,SSD M.2 NVMe,Samsung,990 EVO Plus,"1TB / 2TB NVMe M.2 2280, PCIe 4.0 x4 / PCIe 5.0 x2, hasta 7250 MB/s lectura",6 W,Confirmado
+Gabinete,Chasis,Gigabyte,C102 Glass Mesh,"Mid Tower, Frontal Mesh alto flujo, Vidrio templado lateral, GPU hasta 410mm",5 W,Confirmado
+Refrigeración CPU,Cooler Aire,ID-Cooling,SE-214-XT Black,"Torre simple, 4 heatpipes contacto directo cobre, fan 120mm PWM ARGB",5 W,Confirmado
+Ventilación Chasis,Fans Gabinete,Configuración 7x Fans,"3x 120mm frontales IN, 3x 120mm superiores OUT, 1x 120mm trasero OUT",15 W,Confirmado
