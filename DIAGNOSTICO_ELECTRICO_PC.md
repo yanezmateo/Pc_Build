@@ -18,16 +18,27 @@ Documento técnico corregido y actualizado sobre la problemática eléctrica en 
 
 ---
 
-## 🚨 2. El Gran Descubrimiento: La "Línea Fantasma" de tu Habitación
+## 🚨 2. El Esquema Eléctrico Real: Derivación desde la Calle y Térmica en el Cuarto
 
-Al bajar todas las llaves térmicas del tablero general nuevo y comprobar que **tu cuarto sigue teniendo luz y energía**, se revela la causa raíz de todo:
+Al inspeccionar la instalación y bajar todas las llaves térmicas del tablero general nuevo, se confirmó la topología eléctrica real de la casa:
 
-1. **Tu habitación NO está conectada al tablero nuevo:**
-   - La línea que alimenta tu cuarto fue puenteada o quedó conectada a una derivación antigua previa al tablero (posiblemente un tapón de baquelita oculto en una caja de paso, en el entretecho o tomada directamente de la entrada general).
-2. **Consecuencias críticas:**
-   - **Cero protección contra electrocución:** El disyuntor diferencial nuevo **no está protegiendo tu habitación**. La patada/cosquilleo del chasis de la PC ocurre en un circuito sin corte diferencial de fuga.
-   - **Cero protección contra cortocircuito o sobrecarga:** No hay llave termomagnética calibrada para ese cableado antiguo.
-   - **Caídas de tensión severas (*Brownouts*):** Los cables antiguos, empalmes oxidados o tapones viejos tienen alta resistencia eléctrica. Cuando la **RX 6800 XT** y el **Ryzen 7 5800XT** demandan 450W - 500W en un juego, la corriente ($I$) sube abruptamente y la tensión de la pared ($V$) se desploma. Si cae por debajo del umbral mínimo de la fuente (~100V AC), la **DeepCool PN850M se apaga en seco** por protección de bajo voltaje (UVP) -> provocando el error **Kernel-Power 41**.
+```text
+                      +---> [Tablero General Nuevo] ---> Otras habitaciones protegidas
+[Acometida / Calle] --|
+                      +---> [Línea desconocida / empalmes viejos] ---> [Térmica en tu cuarto] ---> PC (Sin Tierra)
+```
+
+1. **Tu habitación toma energía de una derivación independiente previa al tablero general:**
+   - La alimentación no pasa por el tablero principal ni por su disyuntor diferencial. Viene directamente desde la entrada/calle a través de un recorrido no identificado (posibles bornes antiguos, derivaciones previas o cajas de paso ocultas).
+2. **Se instaló una llave térmica en el cuarto, pero los reinicios persisten:**
+   - Mateo reemplazó los bornes antiguos de su cuarto por una **llave termomagnética**. Al bajarla, la PC y el cuarto se apagan correctamente.
+   - **¿Por qué la PC se sigue reiniciando igual?**
+     - **Una térmica no estabiliza ni filtra tensión:** Solo salta ante sobrecargas prolongadas o cortocircuitos. Una micro-caída de tensión (*brownout*) o un falso contacto con chispas en un empalme viejo aguas arriba pasa a través de la térmica hacia la fuente sin que esta se entere.
+     - **El cuello de botella está AGUAS ARRIBA de la térmica:** Entre la calle y la térmica de tu cuarto hay empalmes viejos o cables antiguos con alta resistencia eléctrica. Cuando la GPU (RX 6800 XT) y la CPU demandan potencia, la caída de tensión se produce en ese tramo no identificado.
+     - **Sigue sin existir puesta a tierra (Tercer cable):** La térmica conmuta Fase y Neutro, pero la descarga a tierra (jabalina) sigue ausente al 100%. Las corrientes parásitas y el bucle de masas entre monitores, PS5 y la placa de video a través de los cables HDMI/DisplayPort se mantienen intactos.
+3. **Consecuencias críticas vigentes:**
+   - **Cero protección diferencial:** Si tocas una fuga, el disyuntor del tablero principal no salta porque tu línea no pasa por él.
+   - **Corte por protección de la fuente (Kernel-Power 41):** Ante una caída de voltaje transitoria en el tramo viejo, la **DeepCool PN850M** se apaga en seco por protección de bajo voltaje (UVP).
 
 ---
 
