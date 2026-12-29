@@ -175,3 +175,41 @@ A partir de la totalidad de hechos, pruebas y telemetría presentados:
 2. ¿Los síntomas (violaciones de memoria `0xc0000005`, BugCheck `0x3D`, bucle de ventiladores de 10 segundos tras el corte que exige 10 segundos de botón para desbloquear, y mayor frecuencia a mayor carga de GPU/CPU) son característicos de un **defecto físico en los VRM / pistas / chipset de la placa madre**, o pueden ser provocados exclusivamente por la **inestabilidad de la línea eléctrica exterior sin puesta a tierra**?
 3. ¿Qué prueba definitiva recomiendas para aislar de forma concluyente si la placa madre está defectuosa o si el problema es 100% externo a la torre?
 
+---
+
+## 9. Actualización en CachyOS Linux (29/12/2026): Reproducción Multi-SO y Telemetría Real
+
+Tras instalar **CachyOS Linux** (kernel `7.4.0-6-cachyos`, KDE Plasma, drivers open-source **Mesa RADV 26.3.3** / `mesa-26.3.1` parcheado) en dual-boot con Windows 11, se obtuvieron **cuatro evidencias clave adicionales** que descartan definitivamente software/drivers y acotan el problema a hardware + entorno eléctrico:
+
+### A. Reproducción idéntica del apagón en Linux (`13:22:25`)
+* Al activar *AMD Ray Regeneration* desde el menú de gráficos (generando un pico brusco de carga en la GPU), el equipo sufrió **exactamente el mismo corte instantáneo y bucle de ventiladores sin video** que en Windows, requiriendo mantener el botón de encendido **10 segundos** para desbloquearlo (los RGB permanecieron apagados solo porque el controlador `IT5702` de la mother conservaba el perfil `Static 000000` en hardware).
+* **Registros de `journalctl`:** sin kernel panic, sin cuelgue de `amdgpu`, sin errores `MCE` del procesador ni aviso térmico del kernel. Al volver a encender (`13:24:10`), el chipset registró únicamente corte brusco de energía: `x86/amd: Previous system reset reason [0x00200800]: ACPI power state transition occurred`.
+* **Conclusión:** Windows 11, DirectX y los drivers AMD Adrenalin quedan descartados al **100%**.
+
+### B. Evidencias adicionales en la Placa Madre (`Gigabyte B550M Aorus Elite AX rev. 1.3`, BIOS F7)
+1. **Fallo del módulo Wi-Fi 6E integrado en Linux (`12:26:03`):** En la misma sesión previa al corte, `journalctl` registró una ráfaga de errores de firmware del chip Realtek integrado (`rtw89_8852ce 0000:04:00.0: [ERR]fw PC = ...`), conectado a través del chipset B550. Esto replica en Linux la misma inestabilidad del módulo integrado que en Windows aparecía como `BTHUSB Event ID 18` / `Código 43` en Bluetooth.
+2. **Reseteo parcial de BIOS tras el bucle de POST:** Luego del bucle de 10 s y el apagado forzado, la placa madre reactivó sola **`CSM Support`**, lo que desactivó **Re-Size BAR** (la VRAM visible por CPU bajó de `16 GiB` a `256 MiB`, `Region 0: [size=256M]`) hasta volver a desactivar CSM manualmente en el BIOS.
+
+### C. Telemetría segundo a segundo bajo carga real (`14:33:48 → 14:50:35`)
+Se implementó un logger en segundo plano a 1 Hz con `fsync` (`sensor-logger.py`, 845 segundos de carga activa continua en juego, **sin apagones** con *Ray Regeneration* desactivado y ambiente caluroso de verano en Uruguay):
+
+| Componente / Sensor | Promedio | p95 | Máximo | Evaluación |
+| :--- | :---: | :---: | :---: | :--- |
+| **CPU (`Ryzen 7 5800XT Tctl`)** | `80.2 °C` | `83.9 °C` | `84.5 °C` | Normal y estable (límite `90 °C`) |
+| **Motherboard (`gigabyte_wmi` T1/T2/T5/T6)** | `44.6–62.4 °C` | `46–68 °C` | `68.0 °C` | Saludable |
+| **SSD NAND (`Samsung 990 EVO Plus Composite`)** | `51.6 °C` | `53.9 °C` | `53.9 °C` | Saludable |
+| **SSD Controladora (`Sensor 1 ASIC`)** | `73.9 °C` | `79.8 °C` | `80.8 °C` | Aceptable *(sin disipador; descartado sobrecalentamiento crítico)* |
+| **GPU Edge / VRAM (`RX 6800 XT`)** | `67.7 °C` / `65.1 °C` | `72 °C` / `68 °C` | `74.0 °C` / `70.0 °C` | Normal |
+| **GPU Hotspot (`junction`)** | **`94.9 °C`** | **`104.0 °C`** | **`109.0 °C`** | **⚠️ Crítico (Δ 35 °C sobre Edge; 34 s ≥ 105 °C)** |
+| **GPU Consumo (`PPT`) / Ventiladores** | `187.6 W` / `2191 RPM` | `207 W` / `2626 RPM` | `219.0 W` / `2867 RPM` | Fans casi al tope (`3100 RPM`) a solo ~200 W (cap `264 W`) |
+
+* **Hallazgo crítico en la GPU:** Un delta de **35 °C** entre `Edge` (`74 °C`) y `Hotspot` (`109 °C`, a 1 °C del throttling de `110 °C` y a 6 °C del apagado de emergencia de `115 °C`) consumiendo apenas `219 W` confirma **pasta térmica seca o corrida (*pump-out*)** en la RX 6800 XT.
+* **Descarte del SSD:** El Samsung 990 EVO Plus se mantuvo estable (`53.9 °C` NAND / `80.8 °C` ASIC) durante carga intensa, reduciendo fuertemente la probabilidad de que sea causante de los cortes.
+
+### D. Conclusión Consolidada y Hoja de Ruta
+* **Veredicto principal:** Prácticamente confirmada la **degradación de la placa madre (`Gigabyte B550M Aorus Elite AX rev. 1.3`)** como causa raíz de los reinicios con bucle de POST (único componente activo original, fallos simultáneos de Wi-Fi en Linux y Bluetooth en Windows, reseteo de CSM tras el bucle y reproducción idéntica en dos sistemas operativos distintos).
+* **Plan de acción en orden óptimo:**
+  1. **Conectar la jabalina ya instalada** y derivar la habitación al tablero principal detrás del disyuntor diferencial (validando estabilidad durante unos días antes de invertir en hardware nuevo).
+  2. **Limpieza general + repaste de la RX 6800 XT** (idealmente con pad de cambio de fase **PTM7950** o pasta densa anti-*pump-out* para bajar el Hotspot en 15–25 °C).
+  3. **Reemplazo definitivo (si persiste tras conectar la jabalina):** migración de placa madre a **MSI MAG B550 Tomahawk** (ATX, con disipadores M.2 Shield Frozr incluidos) y gabinete **MSI MAG Forge** con mayor flujo de aire.
+
