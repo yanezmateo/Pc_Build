@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23101319' stroke='%23ff1e3c' stroke-width='2'/%3E%3Cpath d='M4 16L10 6L14 13L20 5' fill='none' stroke='%23ff1e3c' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<title>Guía Interactiva de Armado — Sharkoon AK6 RGB · ROG Strix B550-F</title>
+<style>
+  :root {
+    --bg: #090a0d;
+    --panel: #101319;
+    --card: #161a22;
+    --card-2: #1c212c;
+    --border: #252b38;
+    --border-hi: #384154;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --rog: #ff1e3c;
+    --rog-soft: rgba(255, 30, 60, 0.14);
+    --psu: #f59e0b;
+    --ch1: #22d3ee;
+    --ch2: #10b981;
+    --ch3: #3b82f6;
+    --ch4: #cbd5e1;
+    --ch5: #fb923c;
+    --argb: #ff1e3c;
+    --io: #2dd4bf;
+    --usbc: #64748b;
+    --danger: #ef4444;
+    --warn: #facc15;
+    --air-in: #38bdf8;
+    --air-out: #ff1e3c;
+    --zip: #eab308;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  /* HEADER */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(10, 12, 17, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: var(--card);
+    border: 1px solid var(--rog);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(255, 30, 60, 0.22);
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .seg {
+    display: inline-flex;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+
+  .seg button:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .seg button.active {
+    background: var(--rog);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(255, 30, 60, 0.35);
+  }
+
+  @media (max-width: 520px) {
+    .topbar { padding: 8px 10px; }
+    .top-actions { width: 100%; }
+    .top-actions .seg { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; }
+    .seg button { font-size: 11px; padding: 5px 8px; }
+  }
+
+  .btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color .15s, background .15s;
+  }
+
+  .btn:hover { border-color: var(--border-hi); background: var(--card-2); }
+  .btn.active { border-color: var(--rog); background: var(--rog-soft); color: #fff; }
+  .btn.danger { border-color: rgba(239,68,68,.55); color: #fca5a5; }
+  .btn.sm { padding: 4px 8px; font-size: 11px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* LAYOUT */
+  .app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 14px;
+    padding: 14px 16px 24px;
+    max-width: 1920px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  @media (max-width: 1180px) {
+    .app { grid-template-columns: 1fr; }
+  }
+
+  /* STAGE (LEFT) */
+  .stage-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .toolbar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .toolbar-label {
+    font-size: 11px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-right: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ALERT STRIP */
+  .safety-strip {
+    background: rgba(239, 68, 68, 0.09);
+    border: 1px solid rgba(239, 68, 68, 0.38);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #fecaca;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .safety-strip strong { color: #fef08a; }
+
+  /* CANVAS CONTAINER */
+  .viewport {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 540px;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+
+  .viewport.dragging { cursor: grabbing; }
+
+  .viewport-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    background: #131720;
+    border-bottom: 1px solid var(--border);
+    padding: 6px 10px;
+  }
+
+  .hud-hint {
+    margin-right: auto;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dim);
+  }
+
+  @media (max-width: 520px) {
+    .hud-hint { display: none; }
+    .viewport-hud { justify-content: center; }
+  }
+
+  .zoom-readout {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 40px;
+    text-align: center;
+  }
+
+  .viewport-inner {
+    width: 100%;
+    transform-origin: center center;
+    transition: transform 0.08s ease-out;
+    padding: 12px;
+  }
+
+  .viewport.dragging .viewport-inner { transition: none; }
+
+  .svg-grid {
+    display: grid;
+    gap: 14px;
+    align-items: start;
+    grid-template-columns: 1fr;
+  }
+
+  .svg-grid.mode-dual {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 900px) {
+    .svg-grid.mode-dual { grid-template-columns: 1fr; }
+  }
+
+  .svg-card {
+    background: #0b0d12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .svg-card.hidden { display: none; }
+
+  .svg-card-head {
+    background: #131720;
+    border-bottom: 1px solid var(--border);
+    padding: 7px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    font-size: 12px;
+  }
+
+  .svg-card-head strong { font-size: 12.5px; letter-spacing: 0.01em; }
+  .svg-card-head .compass {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px 10px;
+    flex-wrap: wrap;
+  }
+
+  .svg-card svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 780px;
+  }
+
+  /* LEGEND */
+  .legend {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 2px 5px;
+    border-radius: 5px;
+    transition: background .15s, color .15s;
+  }
+
+  .leg-item:hover { background: var(--card-2); color: var(--text); }
+
+  .swatch {
+    width: 14px;
+    height: 4px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .swatch.dashed {
+    background: transparent !important;
+    border-top: 3px dashed var(--argb);
+    height: 0;
+  }
+
+  .swatch.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+  }
+
+  /* SIDEBAR (RIGHT) */
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    position: sticky;
+    top: 66px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  @media (max-width: 1180px) {
+    .side-col { position: static; max-height: none; overflow: visible; padding-right: 0; }
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .panel-head {
+    background: #131720;
+    border-bottom: 1px solid var(--border);
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .panel-head h2 {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .panel-body {
+    padding: 12px;
+  }
+
+  /* INSPECTOR */
+  .insp-empty {
+    color: var(--muted);
+    font-size: 12.5px;
+    padding: 4px 0;
+  }
+
+  .insp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 99px;
+    border: 1px solid currentColor;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .insp-title {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .insp-grid {
+    display: grid;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .insp-row {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+  }
+
+  .insp-k {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+
+  .insp-v { color: var(--text); }
+
+  .insp-tip {
+    margin-top: 8px;
+    background: rgba(255, 30, 60, 0.08);
+    border: 1px solid rgba(255, 30, 60, 0.35);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #ffe4e6;
+  }
+
+  .insp-warn {
+    margin-top: 8px;
+    background: rgba(250, 204, 21, 0.09);
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #fef08a;
+  }
+
+  /* STEP WIZARD */
+  .progress-wrap {
+    height: 6px;
+    background: var(--card);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: var(--rog);
+    width: 12.5%;
+    transition: width .25s ease;
+  }
+
+  .step-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step-pills {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .step-pill {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+  }
+
+  .step-pill:hover { border-color: var(--border-hi); color: var(--text); }
+  .step-pill.current { background: var(--rog); border-color: var(--rog); color: #fff; }
+  .step-pill.done { border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+
+  .step-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+  .step-desc { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: border-color .15s, background .15s;
+  }
+
+  .chk-item:hover { border-color: var(--border-hi); }
+  .chk-item input { margin-top: 2px; accent-color: var(--rog); cursor: pointer; flex-shrink: 0; }
+  .chk-item.checked {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.06);
+    color: var(--muted);
+  }
+  .chk-item.checked span { text-decoration: line-through; }
+
+  /* LAYER CHECKBOXES */
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .layer-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 9px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+
+  .layer-row input { accent-color: var(--rog); cursor: pointer; }
+  .layer-num {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #0d1016;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  /* QUICK INDEX */
+  .idx-search {
+    width: 100%;
+    background: #0c0e14;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .idx-search:focus { outline: none; border-color: var(--rog); }
+
+  .idx-list {
+    max-height: 210px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .idx-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .idx-btn:hover, .idx-btn.active { border-color: var(--rog); background: var(--rog-soft); }
+  .idx-dot { width: 8px; height: 8px; border-radius: 99px; flex-shrink: 0; }
+
+  /* LOWER REFERENCE SECTION (BIOS + SPECS) */
+  .bottom-grid {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 16px 36px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 1080px) {
+    .bottom-grid { grid-template-columns: 1fr; }
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 600px;
+  }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    background: #131720;
+  }
+  .ch-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+
+  .bios-curve-box {
+    margin-top: 12px;
+    background: #0b0d12;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+  }
+
+  .spec-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .spec-card .k {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+    text-transform: uppercase;
+  }
+
+  .spec-card .v { font-weight: 600; color: var(--text); margin-top: 2px; }
+  .spec-card .s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* SVG INTERACTIVITY & LAYERS */
+  [data-id] {
+    cursor: pointer;
+    transition: opacity 0.18s ease, filter 0.18s ease;
+  }
+
+  .layer-group {
+    transition: opacity 0.22s ease;
+  }
+
+  .layer-group.layer-off { display: none; }
+  .layer-group.layer-dim { opacity: 0.17; }
+  .layer-group.layer-focus { opacity: 1; }
+
+  .sil-group { transition: opacity 0.22s ease; }
+  body[data-sil="opaque"] .sil-group { opacity: 0.96; }
+  body[data-sil="xray"] .sil-group { opacity: 0.30; }
+  body[data-sil="hidden"] .sil-group { opacity: 0; pointer-events: none; }
+
+  body[data-removed="off"] .removed-ghost { display: none; }
+
+  body[data-plan="a"] .plan-b-only { display: none; }
+  body[data-plan="b"] .plan-a-only { display: none; }
+
+  /* Highlighting across both SVGs */
+  .is-highlighted {
+    filter: drop-shadow(0 0 7px #fff) drop-shadow(0 0 12px var(--rog)) !important;
+    opacity: 1 !important;
+  }
+
+  .has-selection [data-id]:not(.is-highlighted):not(.keep-bright) {
+    opacity: 0.32;
+  }
+
+  .svg-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    fill: #f1f5f9;
+    pointer-events: none;
+  }
+
+  .svg-label-sm {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 700;
+    fill: #cbd5e1;
+    pointer-events: none;
+  }
+
+  @keyframes flowDash {
+    from { stroke-dashoffset: 36; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes pulseRed {
+    0%, 100% { opacity: 0.82; }
+    50% { opacity: 1; }
+  }
+
+  .air-anim {
+    stroke-dasharray: 10 8;
+    animation: flowDash 0.95s linear infinite;
+  }
+
+  .air-anim-slow {
+    stroke-dasharray: 12 9;
+    animation: flowDash 1.35s linear infinite;
+  }
+
+  .danger-pulse {
+    animation: pulseRed 1.5s ease-in-out infinite;
+  }
+
+  .argb-dash {
+    stroke-dasharray: 7 5;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0c0e13; }
+  ::-webkit-scrollbar-thumb { background: #2b3242; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3f4a61; }
+
+  .hidden { display: none !important; }
+  .mono { font-family: var(--mono); }
+  .badge-pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 99px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Toast */
+  .pin-note {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--rog);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--dim);
+    padding: 12px 16px 28px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body data-sil="xray" data-removed="on" data-plan="a">
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M4 16L10 6L14 13L20 5" stroke="#ff1e3c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="6" r="2" fill="#ff1e3c"/>
+        <circle cx="20" cy="5" r="2" fill="#f59e0b"/>
+      </svg>
+    </div>
+    <div style="min-width:0">
+      <h1 class="brand-title">Guía Interactiva de Armado &amp; Cable Management — Estilo Nate Gentile</h1>
+      <div class="brand-sub">Sharkoon AK6 RGB Black · ASUS ROG Strix B550-F Gaming WiFi II · R7 5800XT · RX 6800 XT · PN850M · 10 Fans (5 PWM / 5V ARGB Rojo)</div>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <div class="seg" role="tablist" aria-label="Selector de vista">
+      <button id="view-front" type="button" onclick="setView('front')">Frontal (Interior)</button>
+      <button id="view-rear" type="button" onclick="setView('rear')">Trasera (Espejada)</button>
+      <button id="view-dual" type="button" class="active" onclick="setView('dual')">Dual</button>
+    </div>
+    <button class="btn" type="button" onclick="document.getElementById('bios-section').scrollIntoView({behavior:'smooth'})">BIOS Q-Fan ↓</button>
+  </div>
+</header>
+
+<!-- MAIN APP -->
+<main class="app">
+
+  <!-- LEFT STAGE -->
+  <section class="stage-col">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Modo:</span>
+        <div class="seg">
+          <button id="mode-wizard" type="button" class="active" onclick="setMode('wizard')">Paso a Paso (1→8)</button>
+          <button id="mode-layers" type="button" onclick="setMode('layers')">Capas Libres</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">Siluetas GPU/CPU:</span>
+        <div class="seg">
+          <button id="sil-opaque" type="button" onclick="setSil('opaque')">Opacas</button>
+          <button id="sil-xray" type="button" class="active" onclick="setSil('xray')">Rayos-X</button>
+          <button id="sil-hidden" type="button" onclick="setSil('hidden')">Ocultas</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">Sync ARGB:</span>
+        <div class="seg">
+          <button id="plan-a" type="button" class="active" onclick="setPlan('a')">Plan A (Splitter Y)</button>
+          <button id="plan-b" type="button" onclick="setPlan('b')">Plan B (Botón Reset)</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="btn-removed" type="button" class="btn active" onclick="toggleRemoved()">Piezas Removidas: ON</button>
+      </div>
+    </div>
+
+    <!-- Critical electrical warning strip -->
+    <div class="safety-strip">
+      <span><strong>⛔ ALERTA 12V vs 5V:</strong> Los headers <strong>RGB_HEADER1</strong> (sup-der.) y <strong>RGB_HEADER2</strong> (inf-izq.) son <strong>12V 4-pin</strong>. <u>NO conectar nunca</u> cables ARGB 5V 3-pin allí (quema los LEDs). Solo usar <strong>ADD_GEN2</strong> (blanco, máx. 3A) para datos; la energía de los 9 fans ARGB sale de los <strong>SATA</strong> de ambos hubs.</span>
+      <span class="mono" style="font-size:11px;color:#fda4af">5× Antec Prizm = 4,0 A pico</span>
+    </div>
+
+    <!-- Zoomable Dual/Single SVG Viewport -->
+    <div id="viewport" class="viewport">
+      <div class="viewport-hud">
+        <span class="hud-hint">Arrastrá para mover · Ctrl+Rueda o botones para zoom · Clic en un elemento para fijar</span>
+        <button class="btn sm" type="button" onclick="zoomStep(-0.2)" title="Alejar">−</button>
+        <span id="zoom-val" class="zoom-readout">100%</span>
+        <button class="btn sm" type="button" onclick="zoomStep(0.2)" title="Acercar">+</button>
+        <button class="btn sm" type="button" onclick="resetZoom()" title="Centrar vista">Reset</button>
+        <button id="btn-unpin" class="btn sm hidden" type="button" onclick="clearSelection()">Soltar pin</button>
+      </div>
+
+      <div style="overflow:hidden;position:relative">
+        <div id="vp-inner" class="viewport-inner">
+          <div id="svg-grid" class="svg-grid mode-dual">
+
+            <!-- FRONT VIEW CARD (Photos 1 & 2) -->
+            <div id="card-front" class="svg-card">
+              <div class="svg-card-head">
+                <strong>VISTA FRONTAL (Interior) — Fotos 1 &amp; 2</strong>
+                <span class="compass"><span>← TRASERA (I/O Mother · Fan OUT)</span><span>FRENTE (Vidrio · 3 Fans Side) →</span></span>
+              </div>
+              <svg id="svg-front" viewBox="0 0 1000 1000" role="img" aria-label="Vista frontal interior del gabinete Sharkoon AK6 RGB Black con motherboard ASUS ROG Strix B550-F Gaming WiFi II"></svg>
+            </div>
+
+            <!-- REAR VIEW CARD (Photo 3 mirrored) -->
+            <div id="card-rear" class="svg-card">
+              <div class="svg-card-head">
+                <strong>VISTA TRASERA (Cable Management) — Foto 3 Espejada</strong>
+                <span class="compass"><span>← FRENTE (3 Fans · Canal 24-pin · HDD)</span><span>TRASERA (EPS · PN850M · AAFP) →</span></span>
+              </div>
+              <svg id="svg-rear" viewBox="0 0 1000 1000" role="img" aria-label="Vista trasera espejada de cable management del Sharkoon AK6 RGB Black"></svg>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed Color Legend -->
+    <div class="legend" aria-label="Código de colores de cables">
+      <span class="toolbar-label" style="color:var(--text)">Código de color:</span>
+      <span class="leg-item" onclick="quickFilter('psu')"><i class="swatch" style="background:var(--psu)"></i>PSU (24p · EPS · PCIe · SATA)</span>
+      <span class="leg-item" onclick="selectItem('pwm-cpu')"><i class="swatch" style="background:var(--ch1)"></i>CH1 CPU_FAN</span>
+      <span class="leg-item" onclick="selectItem('pwm-ch1')"><i class="swatch" style="background:var(--ch2)"></i>CH2 CHA_FAN1 (Sharkoon)</span>
+      <span class="leg-item" onclick="selectItem('pwm-ch2')"><i class="swatch" style="background:var(--ch3)"></i>CH3 CHA_FAN2 (Techo)</span>
+      <span class="leg-item" onclick="selectItem('pwm-ch3')"><i class="swatch" style="background:var(--ch4)"></i>CH4 CHA_FAN3 (ID-Cool)</span>
+      <span class="leg-item" onclick="selectItem('pwm-aio')"><i class="swatch" style="background:var(--ch5)"></i>CH5 AIO_PUMP [PWM]</span>
+      <span class="leg-item" onclick="quickFilter('argb')"><i class="swatch dashed"></i>5V ARGB / ADD_GEN2</span>
+      <span class="leg-item" onclick="selectItem('io-panel')"><i class="swatch" style="background:var(--io)"></i>Panel I/O</span>
+      <span class="leg-item" onclick="selectItem('io-usbc')"><i class="swatch" style="background:var(--usbc)"></i>USB-C (guardado)</span>
+      <span class="leg-item" onclick="selectItem('hdr-rgb1')"><i class="swatch dot" style="background:var(--danger)"></i>12V PROHIBIDO</span>
+      <span class="leg-item" onclick="quickFilter('air')"><i class="swatch" style="background:var(--air-in)"></i>Airflow IN (5)</span>
+      <span class="leg-item" onclick="quickFilter('nate')"><i class="swatch dot" style="background:var(--zip)"></i>Precintos P1–P10</span>
+    </div>
+  </section>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="side-col">
+
+    <!-- INSPECTOR CARD -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Ficha Inspectora</h2>
+        <span id="insp-state" class="badge-pill">Hover / Clic</span>
+      </div>
+      <div class="panel-body" id="inspector-body">
+        <div class="insp-empty">
+          Pasá el mouse o tocá cualquier <strong>cable, pasacables, ojal, hub, ventilador o header</strong> en cualquiera de las dos vistas para ver su origen, ruta exacta, destino y truco de prolijidad Nate Gentile.<br><br>
+          <span class="mono" style="font-size:11px;color:var(--dim)">Tip: hacer clic "fija" (pin) la selección de forma sincronizada en ambas vistas.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIZARD / LAYERS PANEL -->
+    <div class="panel" id="wizard-panel">
+      <div class="panel-head">
+        <h2 id="side-mode-title">Armado Paso a Paso</h2>
+        <span id="step-counter" class="badge-pill">Paso 1 / 8</span>
+      </div>
+      <div class="panel-body" id="wizard-body"></div>
+    </div>
+
+    <!-- FREE LAYERS PANEL (toggled) -->
+    <div class="panel hidden" id="layers-panel">
+      <div class="panel-head">
+        <h2>Capas Libres (0 → 7)</h2>
+        <button class="btn sm" type="button" onclick="quickFilter('all')">Todo ON</button>
+      </div>
+      <div class="panel-body">
+        <div class="preset-row">
+          <button class="btn sm" type="button" onclick="quickFilter('all')">Todo</button>
+          <button class="btn sm" type="button" onclick="quickFilter('pwm')">5 Canales PWM</button>
+          <button class="btn sm" type="button" onclick="quickFilter('argb')">ARGB 5V</button>
+          <button class="btn sm" type="button" onclick="quickFilter('psu')">Solo PSU</button>
+          <button class="btn sm" type="button" onclick="quickFilter('air')">Airflow</button>
+          <button class="btn sm" type="button" onclick="quickFilter('nate')">Peinado Nate</button>
+        </div>
+        <div class="layer-list" id="layer-checkboxes"></div>
+      </div>
+    </div>
+
+    <!-- QUICK INDEX -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Índice Rápido de Rutas y Headers</h2>
+        <span class="badge-pill" id="idx-count">0</span>
+      </div>
+      <div class="panel-body">
+        <input id="idx-search" class="idx-search" type="search" placeholder="Buscar: EPS, AIO_PUMP, ADD_GEN2, P4, USB-C..." oninput="renderIndex()" />
+        <div id="idx-list" class="idx-list"></div>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+<!-- BOTTOM SECTION: BIOS Q-FAN + HARDWARE SPECS -->
+<section id="bios-section" class="bottom-grid">
+  <!-- BIOS Q-FAN PANEL -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Panel Resumen BIOS — ASUS Q-Fan (5 Canales PWM Independientes)</h2>
+      <span class="badge-pill" style="color:#fda4af;border-color:rgba(255,30,60,.45)">Monitor → Q-Fan</span>
+    </div>
+    <div class="panel-body">
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted)">
+        Configuración recomendada en <strong>UEFI BIOS (F7 Advanced → Monitor → Q-Fan Configuration)</strong>. Clave absoluta: cambiar <code class="mono" style="color:var(--ch5)">AIO_PUMP Control → PWM Mode</code> para desacoplar el Antec inferior delantero del techo.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Header / Canal</th>
+              <th>Qué Controla</th>
+              <th>Modo</th>
+              <th>20–40 °C</th>
+              <th>60 °C</th>
+              <th>75 °C+</th>
+              <th>Objetivo Acústico / Térmico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ch-tag" style="color:var(--ch1)">CPU_FAN</span></td>
+              <td>1× Antec Prizm en SE-214-XT (→ atrás)</td>
+              <td class="mono">PWM</td>
+              <td class="mono">35% (~900)</td>
+              <td class="mono">60% (~1350)</td>
+              <td class="mono">100% (2000)</td>
+              <td>Presión 2,56 mmH2O sobre aletas</td>
+            </tr>
+            <tr>
+              <td><span class="ch-tag" style="color:var(--ch2)">CHA_FAN1</span></td>
+              <td>Hub Sharkoon (3× Reverse IN + 1× Rear OUT)</td>
+              <td class="mono">PWM</td>
+              <td class="mono">40%</td>
+              <td class="mono">65%</td>
+              <td class="mono">85–90%</td>
+              <td>Flujo base positivo constante</td>
+            </tr>
+            <tr>
+              <td><span class="ch-tag" style="color:var(--ch3)">CHA_FAN2</span></td>
+              <td>Hub Antec (<strong>SOLO 3× techo OUT</strong>)</td>
+              <td class="mono">PWM</td>
+              <td class="mono">25% (~700)</td>
+              <td class="mono">35% (~850)</td>
+              <td class="mono">45% (~980)</td>
+              <td>Estética roja silenciosa; no roba aire fresco al CPU</td>
+            </tr>
+            <tr>
+              <td><span class="ch-tag" style="color:var(--ch4)">CHA_FAN3</span></td>
+              <td>1× ID-Cooling PWM negro (abajo-tras. IN)</td>
+              <td class="mono">PWM</td>
+              <td class="mono">45% (~920)</td>
+              <td class="mono">55% (~1080)</td>
+              <td class="mono">65% (~1200)</td>
+              <td>Aire fresco bajo la RX 6800 XT sin zumbido</td>
+            </tr>
+            <tr>
+              <td><span class="ch-tag" style="color:var(--ch5)">AIO_PUMP</span></td>
+              <td>1× Antec Prizm (abajo-del. IN sobre HDD hueco)</td>
+              <td class="mono" style="color:var(--ch5);font-weight:700">PWM*</td>
+              <td class="mono">45% (~1050)</td>
+              <td class="mono">70% (~1480)</td>
+              <td class="mono">85% (~1750)</td>
+              <td>Directo a VRAM/disipador frontal de GPU en gaming</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mini SVG curve visualization -->
+      <div class="bios-curve-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span class="mono" style="font-size:11px;color:var(--muted)">CURVAS Q-FAN VISUALES (% DUTY VS °C CPU)</span>
+          <span class="mono" style="font-size:10px;color:var(--ch5)">*AIO_PUMP por defecto viene 100% DC → cambiar a PWM</span>
+        </div>
+        <svg id="svg-curves" viewBox="0 0 640 165" style="width:100%;height:auto;display:block"></svg>
+      </div>
+
+      <!-- BIOS Boot Checklist -->
+      <div style="margin-top:12px">
+        <div class="mono" style="font-size:11px;color:var(--muted);margin-bottom:6px;text-transform:uppercase">Checklist de Primer Arranque BIOS (Guardado en navegador)</div>
+        <div id="bios-checklist" class="checklist"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUILD SUMMARY & AIRFLOW BUDGET -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Hardware Confirmado &amp; Balance Presión/Amperaje</h2>
+      <span class="badge-pill" style="color:#6ee7b7;border-color:rgba(16,185,129,.45)">5 IN / 4 OUT + CPU</span>
+    </div>
+    <div class="panel-body">
+      <div class="spec-list">
+        <div class="spec-card"><div class="k">Gabinete</div><div class="v">Sharkoon AK6 RGB Black</div><div class="s">43,5 × 22,5 × 48,5 cm · ~20–30 mm atrás · push-pin</div></div>
+        <div class="spec-card"><div class="k">Motherboard</div><div class="v">ROG Strix B550-F WiFi II</div><div class="s">ATX · 1× ADD_GEN2 (5V 3A) · 2× RGB 12V PROHIBIDOS</div></div>
+        <div class="spec-card"><div class="k">CPU + Cooler</div><div class="v">Ryzen 7 5800XT + SE-214-XT</div><div class="s">Montado con 1× Antec Prizm X 120 ARGB</div></div>
+        <div class="spec-card"><div class="k">RAM &amp; NVMe</div><div class="v">32 GB DDR4 3600 · 990 EVO+</div><div class="s">Slots A2 y B2 · SSD en M.2_1 (sin film térmico)</div></div>
+        <div class="spec-card"><div class="k">GPU + Soporte</div><div class="v">Gigabyte RX 6800 XT 16G</div><div class="s">286 × 118 × 58 mm · 2× 8-pin sep. · Anti-sag mag.</div></div>
+        <div class="spec-card"><div class="k">Fuente PSU</div><div class="v">DeepCool PN850M 850W Gold</div><div class="s">140 mm · ATX 3.1 · Fan abajo · 2× PCIe sep. + SATA</div></div>
+        <div class="spec-card"><div class="k">Hub 1 (Sharkoon)</div><div class="v">Arriba Centro (Foto 3)</div><div class="s">4/4 PWM + 4/4 ARGB · SATA · 3 Reverse IN + 1 OUT</div></div>
+        <div class="spec-card"><div class="k">Hub 2 (Antec)</div><div class="v">Centro bajo ventana CPU</div><div class="s">3/5 PWM (techo) + 5/5 ARGB (todos Antec) · SATA</div></div>
+      </div>
+
+      <div style="margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:12px">
+        <div class="mono" style="font-size:10.5px;color:var(--rog);text-transform:uppercase;margin-bottom:6px">Seguridad Eléctrica &amp; Mecánica</div>
+        <ul style="margin:0;padding-left:16px;color:var(--muted);display:flex;flex-direction:column;gap:5px">
+          <li><strong style="color:var(--text)">Corriente LED 5V:</strong> 5× Antec Prizm × 0,80 A = <strong>4,0 A pico</strong>. El header <code class="mono">ADD_GEN2</code> soporta 3,0 A máx. → alimentados exclusivamente por el cable SATA de la PN850M.</li>
+          <li><strong style="color:var(--text)">Sin daisy-chain GPU:</strong> usar <strong>2 cables PCIe 6+2 independientes</strong> de la PN850M para evitar picos transitorios de la RX 6800 XT en un solo ramal.</li>
+          <li><strong style="color:var(--text)">Cierre suave push-pin:</strong> quitar ambos brackets SSD 2,5" regala <strong>~5–7 mm</strong> de holgura; todos los mazos deben quedar planos (&lt; 18 mm) y fuera de la rejilla de los 3 fans laterales.</li>
+          <li><strong style="color:var(--text)">Holguras reales GPU:</strong> <strong>~4,5–5 cm</strong> libres bajo la RX 6800 XT sobre los 2 fans inferiores y <strong>12,4 cm</strong> libres por delante hasta el vidrio frontal.</li>
+          <li><strong style="color:var(--text)">Estética Rojo Sólido:</strong> fijar en <code class="mono">#ff1e3c</code> (Aura Sync / OpenRGB en Plan A, o Hub Antec software + botón Reset/LED en Plan B).</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+        <button class="btn sm" type="button" onclick="resetProgress()">Reiniciar Checklists</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-note">
+  Guía autocontenida (100% offline · sin CDNs externos) construida con base geométrica exacta en las Fotos 1, 2 y 3 del Sharkoon AK6 RGB Black y ASUS ROG Strix B550-F Gaming WiFi II. Espejo horizontal exacto: <code class="mono">x_frontal + x_trasera = 984</code>.
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const STORAGE_KEY = 'pc_mateo_ak6_guide_v1';
+
+  /* =====================================================================
+     1. DATA MODEL — STEPS, LAYERS, BIOS CHECKLIST & FULL INSPECTOR DICT
+  ===================================================================== */
+  const LAYERS = [
+    { id: 0, code: 'C0', title: 'Chasis, Mother, M.2_1, RAM y PSU', desc: 'Quitar jaula HDD y brackets 2,5", retirar film del pad M.2_1, montar RAM A2/B2, pegar Hub Antec y colocar PN850M.' },
+    { id: 1, code: 'C1', title: 'Panel I/O y Borde Inferior', desc: 'Conectar AAFP, PANEL y USB 3.0 (U32G1_12) ANTES de montar los ventiladores inferiores. Enrollar USB-C abajo.' },
+    { id: 2, code: 'C2', title: 'Alimentación PSU Principal', desc: 'Pasar 24-pin ATX (canal vertical), 8-pin EPS recto por el borde derecho trasero (ANTES del techo) y 1× rama SATA a ambos hubs.' },
+    { id: 3, code: 'C3', title: 'Ventiladores y 5 Canales PWM', desc: 'Orientar cada marco con el cable hacia atrás (0 cm visible). 5 curvas independientes: CPU_FAN, CHA_FAN1/2/3 y AIO_PUMP [PWM].' },
+    { id: 4, code: 'C4', title: 'Cableado ARGB 5V + Alerta 12V', desc: '5× Antec → Hub Antec (5/5), 4× Sharkoon → Hub Sharkoon (4/4), sync solo datos a ADD_GEN2 (Plan A o B). Prohibido 12V!' },
+    { id: 5, code: 'C5', title: 'GPU RX 6800 XT + 2× PCIe + Anti-Sag', desc: 'Insertar GPU, rutear 2× PCIe 6+2 independientes desde el canal vertical derecho en diagonal corta, sin bajar a los fans inferiores.' },
+    { id: 6, code: 'C6', title: 'Mapa de Airflow (5 IN / 4 OUT)', desc: 'Presión positiva con flechas animadas, cotas reales bajo/adelante de la GPU y recordatorio de aspas de los fans inferiores.' },
+    { id: 7, code: 'C7', title: 'Peinado Trasero Nate Gentile', desc: 'Troncales planos en Foto 3, marcas exactas de precintos P1–P10 en los ojales metálicos y cierre suave de tapa push-pin.' }
+  ];
+
+  const STEPS = [
+    {
+      step: 1, layer: 0,
+      title: 'Preparar Chasis, Mother, SSD, RAM y PN850M',
+      desc: 'Dejá la base despejada antes de tirar un solo cable. Retirar jaula HDD y brackets 2,5" define todo el éxito del armado.',
+      checks: [
+        'Retirar jaula HDD inferior izquierda (Foto 3) — abre flujo libre al Antec inf-delantero y esconde excesos + USB-C.',
+        'Retirar los 2 brackets plásticos de SSD 2,5" bajo la ventana CPU — gana ~5–7 mm para la tapa push-pin.',
+        'Pegar el Hub Antec con doble faz/velcro en la chapa plana central (equidistante de techo, CPU, abajo y SATA).',
+        'Instalar Samsung 990 EVO Plus en M.2_1 (superior PCIe 4.0) — ¡QUITAR film protector del pad térmico!',
+        'Instalar Silicon Power Zenith RGB DDR4 3600 en slots A2 y B2 (2° y 4° desde el CPU).',
+        'Montar DeepCool PN850M (140 mm) abajo-derecha (Foto 3) con ventilador mirando hacia abajo.'
+      ]
+    },
+    {
+      step: 2, layer: 1,
+      title: 'Panel I/O Lateral y Borde Inferior (antes de fans abajo)',
+      desc: 'Regla de oro: conectar AAFP, PANEL y USB 3.0 con las manos libres, ANTES de atornillar los dos ventiladores sobre el túnel PSU.',
+      checks: [
+        'Enrollar y atar el cable USB-C (sin cabezal en B550-F) dentro del hueco vacío de la jaula HDD.',
+        'Subir AAFP (HD Audio) por el corte inferior trasero (izq. Frontal / der. Trasera) hasta esquina inf-izq. de mother.',
+        'Subir PANEL (Power/Reset/LED) por el corte inferior delantero (der. Frontal / izq. Trasera) — ¡Ojo Plan B si Reset va al Hub Sharkoon!',
+        'Pasar USB 3.0 (U32G1_12 19-pin) plano por el canal vertical y entrar recto en el borde derecho bajo el 24-pin.'
+      ]
+    },
+    {
+      step: 3, layer: 2,
+      title: 'Alimentación Principal PSU (24-pin, EPS y SATA)',
+      desc: 'Rutear los cables gruesos primero mientras el techo sigue vacío. Así el 8-pin EPS sube recto sin pelearse con el Hub Sharkoon.',
+      checks: [
+        'Conectar 24-pin ATX en la PN850M, aplanarlo por el canal vertical (ojales V1/V2) y curvar limpio hacia EATXPWR.',
+        'Subir 1× EPS 8-pin (EATX12V_1) recto por el borde trasero derecho (Foto 3) ANTES de poner los 3 fans del techo.',
+        'Opcional: 2° EPS 4+4 (solo medio conector en EATX12V_2 si querés llenarlo; un 8-pin ya sobra para 5800XT).',
+        'Llevar 1× cadena SATA desde la PN850M hacia el Hub Antec (centro) y subir al Hub Sharkoon (arriba).'
+      ]
+    },
+    {
+      step: 4, layer: 3,
+      title: '10 Ventiladores y 5 Canales PWM Independientes',
+      desc: 'Girá cada ventilador para que su cable salga directo al corte trasero más cercano (0 cm visible desde el vidrio).',
+      checks: [
+        'CPU_FAN (Canal 1): 1× Antec Prizm en SE-214-XT soplando hacia atrás (cable sale por esquina sup-trasera).',
+        'CHA_FAN1 (Canal 2): cable sync PWM del Hub Sharkoon (3× Reverse laterales IN + 1× trasero OUT) por corte sup-central.',
+        'CHA_FAN2 (Canal 3): SOLO los 3× Antec del techo (OUT) en Hub Antec (3/5 puertos PWM) → sync al header debajo de USB 3.0.',
+        'CHA_FAN3 (Canal 4): 1× ID-Cooling PWM negro abajo-trasero (IN) montado DESPUÉS de enchufar el borde inferior.',
+        'AIO_PUMP [PWM] (Canal 5): 1× Antec Prizm abajo-delantero (IN) sobre hueco HDD → directo al header AIO_PUMP encima de M.2_1.'
+      ]
+    },
+    {
+      step: 5, layer: 4,
+      title: 'Iluminación ARGB 5V Rojo Sólido + Alerta 12V',
+      desc: 'Todos los LEDs toman energía de los SATA de ambos hubs. Desde ADD_GEN2 (único 5V 3-pin) solo viaja la señal de datos.',
+      checks: [
+        'Verificar que NINGÚN cable ARGB 5V toque RGB_HEADER1 (sup-der.) ni RGB_HEADER2 (inf-izq.) — ambos son 12V.',
+        'Conectar los 5 cables 3-pin ARGB de los Antec Prizm al Hub Antec (5/5 ocupados) — jamás directo a la mother (4,0 A pico).',
+        'Confirmar que los 4 cables ARGB de los Sharkoon siguen conectados en el Hub Sharkoon (4/4 ocupados).',
+        'Elegir Plan A (Splitter Y 5V en ADD_GEN2 para sync total) o Plan B (Hub Antec → ADD_GEN2 + Sharkoon por botón Reset/LED).'
+      ]
+    },
+    {
+      step: 6, layer: 5,
+      title: 'GPU RX 6800 XT + 2× 8-pin PCIe Independientes + Anti-Sag',
+      desc: 'Los cables PCIe NO bajan hacia los fans inferiores: salen del canal vertical derecho directo en diagonal corta hacia la GPU.',
+      checks: [
+        'Verificar switch Dual BIOS de la Gigabyte RX 6800 XT GAMING OC en la posición deseada antes de insertarla.',
+        'Insertar RX 6800 XT (286 × 118 × 58 mm) en el PCIEX16_1 reforzado con clic audible en el seguro.',
+        'Conectar 2 cables PCIe 6+2 INDEPENDIENTES desde la PN850M (sin daisy-chain), saliendo por el canal vertical bajo el 24-pin.',
+        'Ajustar el soporte anti-sag magnético del AK6 bajo la esquina frontal de la GPU sin tocar aspas ni cables.'
+      ]
+    },
+    {
+      step: 7, layer: 6,
+      title: 'Verificación de Airflow (5 IN / 4 OUT + CPU)',
+      desc: 'Presión positiva equilibrada para mantener polvo fuera y aire fresco constante directo a la RX 6800 XT y VRM.',
+      checks: [
+        'Confirmar sentido de 3× Sharkoon Reverse laterales (IN: cara linda hacia el vidrio, meten aire frío).',
+        'Confirmar 2× fans inferiores (marco rígido/cruceta hacia ARRIBA, aspas mirando abajo → meten aire hacia la GPU).',
+        'Confirmar 3× Antec techo (OUT arriba) + 1× Sharkoon trasero (OUT atrás) + cooler CPU soplando hacia atrás.',
+        'Verificar holguras: ~4,5–5 cm libres entre GPU y fans inferiores, 12,4 cm libres delante de la GPU.'
+      ]
+    },
+    {
+      step: 8, layer: 7,
+      title: 'Peinado Trasero "Nivel Nate Gentile" y Cierre Push-Pin',
+      desc: 'Aplaná cada troncal en su carril y usá los 10 puntos de amarre (P1–P10) para que la tapa metálica cierre sin hacer fuerza.',
+      checks: [
+        'Rejilla de los 3 fans laterales (izquierda Foto 3): 100% libre de cables y precintos.',
+        'Asegurar P1/P2/P3 en los 3 ojales verticales (24-pin, USB 3.0 y 2× PCIe en cinta plana).',
+        'Asegurar P4/P5 (ojales bajo Hub Sharkoon), P6 (borde sup-der. EPS), P7/P8 (ojales sobre Hub Antec).',
+        'Asegurar P9 (borde inferior central) y P10 (atado del USB-C y sobrantes en el hueco HDD vacío).',
+        'Probar cierre suave de la tapa trasera push-pin: debe calzar con presión leve sin abultamiento central.'
+      ]
+    }
+  ];
+
+  const BIOS_CHECKS = [
+    { id: 'b-aiopump', text: 'Monitor → Q-Fan → cambiar AIO_PUMP Control de DC/Auto a PWM Mode (clave para Canal 5).' },
+    { id: 'b-curves', text: 'Cargar las 5 curvas independientes (CHA_FAN2 techo baja 700–900 RPM para no robar aire al CPU).' },
+    { id: 'b-docp', text: 'Ai Tweaker → D.O.C.P. Standard → verificar DDR4-3600 MHz (slots A2/B2).' },
+    { id: 'b-csm', text: 'Boot → CSM (Compatibility Support Module) → Disabled (UEFI puro).' },
+    { id: 'b-rebar', text: 'Advanced → PCI Subsystem → Above 4G Decoding = Enabled + Re-Size BAR = Auto/Enabled (SAM RX 6800 XT).' },
+    { id: 'b-rgb', text: 'Configurar color sólido Rojo ROG #ff1e3c (Armoury Crate / OpenRGB en Plan A, o botón Reset/LED en Plan B).' }
+  ];
+
+  // Comprehensive Inspector Database
+  const ITEMS = {
+    /* PSU CABLES */
+    'cable-24pin': {
+      name: 'Cable 24-pin ATX Principal',
+      cat: 'PSU · Potencia', color: '#f59e0b', layer: 2,
+      origin: 'DeepCool PN850M (conector modular 18+10-pin, abajo-derecha en Foto 3)',
+      route: 'Sale hacia la izquierda en Foto 3 → sube plano por el Canal Vertical (entre los ojales V3, V2 y V1) → atraviesa la abertura superior hacia el frente',
+      dest: 'EATXPWR (24-pin, borde derecho de la ROG Strix B550-F)',
+      tip: 'Al ser cable embossed negro flexible, aplanalo en dos capas finas pegadas al borde interior del canal vertical (no contra los fans laterales). Dejá solo ~2,5 cm de curva hacia el conector frontal.',
+      warn: 'Usá precintos P2 y P3 sin ahorcar el haz; empujá el seguro plástico hasta sentir el clic completo.'
+    },
+    'cable-eps8': {
+      name: 'Cable CPU EPS 8-pin (4+4) + 4-pin opc.',
+      cat: 'PSU · Potencia', color: '#f59e0b', layer: 2,
+      origin: 'DeepCool PN850M (puertos CPU/PCIe, abajo-derecha en Foto 3)',
+      route: 'Sube RECTO pegado al margen trasero derecho en Foto 3 (x≈824, atado en guía P6) → entra por el corte superior derecho (trasero) sin cruzar el Hub Sharkoon',
+      dest: 'EATX12V_1 (8-pin obligatorio, esquina sup-izq. en Vista Frontal). EATX12V_2 (4-pin) es opcional.',
+      tip: 'Pasalo ANTES de instalar los 3 ventiladores del techo. Desde el vidrio queda 100% oculto tras el disipador VRM superior.',
+      warn: 'No mezclar con cable PCIe 6+2 (tienen muescas y polaridad distinta). Solo el que dice "CPU".'
+    },
+    'cable-pcie': {
+      name: '2× Cables PCIe 6+2 Independientes (GPU)',
+      cat: 'PSU · Potencia', color: '#f59e0b', layer: 5,
+      origin: 'DeepCool PN850M (2 puertos separados en la fuente, sin daisy-chain)',
+      route: 'Atraviesan la base hacia el centro-izquierda → suben por el canal vertical (bajo el 24-pin, ojal V2) → salen por la abertura vertical derecha en diagonal corta hacia la RX 6800 XT',
+      dest: 'Gigabyte RX 6800 XT GAMING OC 16G (2× 8-pin superiores)',
+      tip: 'Regla Nate Gentile: jamás bajar los cables hacia los fans inferiores. Salen por el lateral derecho y se sujetan juntos con 2 peines/precintos finos para verse como una sola cinta negra.',
+      warn: 'Dejá los extremos "pigtail" doblados hacia atrás con precinto oculto bajo el túnel PSU.'
+    },
+    'cable-sata': {
+      name: 'Cadena SATA de Energía (Hubs)',
+      cat: 'PSU · Potencia', color: '#f59e0b', layer: 2,
+      origin: 'DeepCool PN850M (1 solo cable SATA modular)',
+      route: 'Sube por el borde trasero bajo la ventana del CPU → conector SATA #1 al Hub Antec (centro) → continúa vertical al conector SATA #2 del Hub Sharkoon (arriba)',
+      dest: 'Alimentación eléctrica de Hub 2 (Antec) + Hub 1 (Sharkoon)',
+      tip: 'Un único cable SATA alimenta sobrado los 9 fans ARGB (sin ocupar espacio en el túnel). Guardá cualquier cabezal SATA sobrante en el hueco de la jaula HDD.',
+      warn: 'CRÍTICO: esta línea SATA entrega los 5V/12V reales para que ADD_GEN2 no se sobrecargue (5× Antec = 4,0 A pico).'
+    },
+
+    /* 5 PWM CHANNELS */
+    'pwm-cpu': {
+      name: 'Canal 1 PWM — CPU_FAN',
+      cat: 'PWM · Canal 1', color: '#22d3ee', layer: 3,
+      origin: '1× Antec Prizm X 120 ARGB montado en torre ID-Cooling SE-214-XT',
+      route: 'Girar marco para que el cable salga por la esquina superior-trasera del cooler → corre oculto entre disipador VRM y borde de RAM',
+      dest: 'CPU_FAN (4-pin, arriba de los slots RAM — NO confundir con CPU_OPT)',
+      tip: 'Curva agresiva/estándar CPU para aprovechar sus 2,56 mmH2O sobre las aletas negras. Si sobran centímetros, enrolle bajo el clip del ventilador.',
+      warn: 'Soplando hacia ATRÁS (← en Vista Frontal) alineado con el fan trasero OUT.'
+    },
+    'pwm-ch1': {
+      name: 'Canal 2 PWM — CHA_FAN1 (Hub Sharkoon)',
+      cat: 'PWM · Canal 2', color: '#10b981', layer: 3,
+      origin: 'Salida PWM Sync del Hub Sharkoon (controla 3× Reverse IN + 1× Rear OUT)',
+      route: 'Sale hacia abajo desde el Hub Sharkoon → entra por el corte superior central (Foto 3) → baja recto detrás del cooler o bordeado al VRM hacia encima del M.2_1',
+      dest: 'CHA_FAN1 (4-pin, centro-izquierda justo arriba del disipador M.2_1)',
+      tip: 'Al activar Rayos-X verás la ubicación exacta de CHA_FAN1 y AIO_PUMP justo encima del SSD M.2_1. Enrutá el cable pegado a la línea del disipador VRM antes de poner la GPU.',
+      warn: 'Los 4 fans de fábrica Sharkoon quedan conectados 4/4 en su propio hub arriba.'
+    },
+    'pwm-ch2': {
+      name: 'Canal 3 PWM — CHA_FAN2 (Hub Antec · SOLO Techo)',
+      cat: 'PWM · Canal 3', color: '#3b82f6', layer: 3,
+      origin: 'Salida PWM Sync del Hub Antec (3/5 puertos PWM ocupados: 3× Antec del techo OUT)',
+      route: 'Cables de los 3 fans techo entran por el corte sup-der. (Frontal) / sup-izq. (Trasera) → bajan al Hub Antec → cable sync sale hacia el canal vertical (bajo ojal V2) y entra justo debajo de USB 3.0',
+      dest: 'CHA_FAN2 (4-pin, borde derecho: debajo de U32G1_12 USB 3.0 y arriba de los 6× SATA 90°)',
+      tip: 'Este canal te permite clavar los 3 fans del techo en ~700–900 RPM silenciosos para estética roja sin robar aire fresco antes de que llegue al SE-214-XT.',
+      warn: 'NO conectar el Antec de abajo-delantero ni el del CPU aquí; esos llevan sus propios headers independientes.'
+    },
+    'pwm-ch3': {
+      name: 'Canal 4 PWM — CHA_FAN3 (ID-Cooling Negro)',
+      cat: 'PWM · Canal 4', color: '#cbd5e1', layer: 3,
+      origin: '1× ID-Cooling 120 mm PWM negro sin LEDs (abajo-trasero sobre PSU, IN)',
+      route: 'Girá la esquina del cable hacia el corte inferior central → sube directo 3 cm hacia el header CHA_FAN3 (0 cm visible)',
+      dest: 'CHA_FAN3 (4-pin, borde inferior de la mother, debajo del disipador M.2_2)',
+      tip: 'Atornillalo DESPUÉS de enchufar AAFP, ADD_GEN2 y PANEL. Curva moderada constante (~900–1100 RPM) para refrescar la GPU desde abajo en silencio.',
+      warn: 'Orientación física: marco rígido/cruceta hacia ARRIBA (aspas mirando hacia el túnel PSU) para inyectar aire frío hacia arriba.'
+    },
+    'pwm-aio': {
+      name: 'Canal 5 PWM — AIO_PUMP [Modo PWM]',
+      cat: 'PWM · Canal 5', color: '#fb923c', layer: 3,
+      origin: '1× Antec Prizm X 120 ARGB (abajo-delantero sobre hueco de jaula HDD, IN)',
+      route: 'El cable PWM sale hacia atrás por el corte inferior delantero → sube oculto detrás de la mother hasta la ventana CPU y reaparece justo en AIO_PUMP (o sube por el canal vertical pegado al M.2_1)',
+      dest: 'AIO_PUMP (4-pin, centro-izquierda justo a la derecha de CHA_FAN1, encima de M.2_1)',
+      tip: 'Totalmente independiente del techo: ideal para curva media-alta en gaming apuntando aire fresco directo al frente de la RX 6800 XT.',
+      warn: 'OBLIGATORIO en BIOS: Monitor → Q-Fan → AIO_PUMP Control → PWM Mode (si queda por defecto girará al 100% fijo).'
+    },
+
+    /* ARGB 5V */
+    'argb-antec': {
+      name: '5× Líneas ARGB 5V → Hub Antec (5/5)',
+      cat: 'ARGB 5V · Rojo Sólido', color: '#ff1e3c', layer: 4,
+      origin: 'CPU (1) + Techo (3) + Abajo-delantero (1) = 5× Antec Prizm X 120 ARGB',
+      route: 'Todos los cables 3-pin 5V ARGB se dirigen al corte más cercano y aterrizan en la chapa central (Hub Antec, 5/5 puertos ARGB ocupados)',
+      dest: 'Hub 2 — Controlador Antec (alimentado por SATA)',
+      tip: 'Como el doble anillo + aspas son translúcidos, el Antec de abajo-delantero brilla en rojo sólido incluso soplando hacia arriba.',
+      warn: 'Pico combinado: 5 × 0,80 A = 4,0 A. Nunca los encadenes directo a ADD_GEN2 (límite 3,0 A).'
+    },
+    'argb-sharkoon': {
+      name: '4× Líneas ARGB 5V → Hub Sharkoon (4/4)',
+      cat: 'ARGB 5V · Rojo Sólido', color: '#ff1e3c', layer: 4,
+      origin: '3× Sharkoon Reverse laterales + 1× Sharkoon trasero (de fábrica)',
+      route: 'Ya vienen pre-ruteados por el fabricante hasta el Hub Sharkoon arriba al centro (Foto 3)',
+      dest: 'Hub 1 — Hub Sharkoon integrado (4/4 puertos ARGB, alimentado por SATA)',
+      tip: 'Confirmá que los 4 conectores 3-pin ARGB y 4 PWM estén bien insertados hacia abajo antes de cerrar la tapa.',
+      warn: 'Solo en Plan B necesitás mantener el cable del botón Reset/LED del gabinete conectado al Hub Sharkoon.'
+    },
+    'argb-sync-a': {
+      name: 'Sync ARGB Plan A — Splitter Y 5V → ADD_GEN2',
+      cat: 'ARGB 5V · Plan A', color: '#ff1e3c', layer: 4,
+      origin: 'Entrada Sync 5V de Hub Antec + Entrada Sync 5V de Hub Sharkoon',
+      route: 'Se unen atrás mediante un splitter Y 5V 3-pin (solo datos) → bajan al corte inferior central → suben directo a ADD_GEN2',
+      dest: 'ADD_GEN2 (ÚNICO header 5V 3-pin blanco de la B550-F: [+5V | D | vacío | GND])',
+      tip: 'Opción ideal: control 100% unificado desde Aura Sync / OpenRGB para los 9 ventiladores en rojo sólido #ff1e3c.',
+      warn: 'Como ambos hubs tienen su propio SATA, el header ADD_GEN2 apenas envía señal digital (miliamperios).'
+    },
+    'argb-sync-b': {
+      name: 'Sync ARGB Plan B — Sin Splitter (Botón Reset/LED)',
+      cat: 'ARGB 5V · Plan B', color: '#ff1e3c', layer: 4,
+      origin: 'Hub Antec → ADD_GEN2 | Hub Sharkoon → Botón Reset/LED del gabinete',
+      route: 'Solo el cable sync del Hub Antec entra por el corte inferior central hacia ADD_GEN2. El Hub Sharkoon responde manualmente al botón Reset/LED del I/O lateral.',
+      dest: 'ADD_GEN2 (Hub Antec) + Modo Fijo Rojo en Hub Sharkoon',
+      tip: 'Funciona hoy mismo sin comprar ningún cable extra. Poné el Hub Sharkoon en rojo sólido fijo con el botón y empatalo desde software con los Antec.',
+      warn: 'Recordá que en Plan B el botón Reset/LED del gabinete NO reiniciará la PC; funcionará como selector de LED.'
+    },
+
+    /* FRONT I/O */
+    'io-aafp': {
+      name: 'Cable AAFP (Audio HD Frontal TRRS)',
+      cat: 'Panel I/O · Frontal', color: '#2dd4bf', layer: 1,
+      origin: 'Panel I/O lateral (lado frontal del túnel PSU, Vista Frontal)',
+      route: 'Corre plano por el piso del túnel PSU hacia atrás (derecha en Foto 3) → sube por el corte inferior trasero (izq. Frontal / der. Trasera)',
+      dest: 'AAFP (esquina inferior izquierda de la B550-F, al lado del área de capacitores SupremeFX)',
+      tip: 'Conectar con los dedos libres ANTES de atornillar el ventilador ID-Cooling inferior trasero.',
+      warn: 'Verificá el pin tapado para no doblar pines al insertarlo.'
+    },
+    'io-usb3': {
+      name: 'Cable USB 3.0 Frontal (19-pin grueso)',
+      cat: 'Panel I/O · Frontal', color: '#2dd4bf', layer: 1,
+      origin: '2× puertos USB 3.0 del panel I/O lateral',
+      route: 'Sube desde el frente por el canal vertical (ojal V3/V2, junto al 24-pin) y sale recto hacia la mother',
+      dest: 'U32G1_12 (19-pin azul/negro en borde derecho, entre 24-pin y CHA_FAN2)',
+      tip: 'El cable USB 3.0 es el más rígido de todos: guiá la curva suave sin tirar del conector para no dañar los pines internos.',
+      warn: 'Alinear siempre la muesca lateral hacia el frente/izquierda según guía del zócalo.'
+    },
+    'io-panel': {
+      name: 'Cables F_PANEL (Power SW / HDD LED / Reset)',
+      cat: 'Panel I/O · Frontal', color: '#2dd4bf', layer: 1,
+      origin: 'Botones Power y Reset/LED del panel I/O lateral',
+      route: 'Sube directo por el corte inferior delantero (der. Frontal / izq. Trasera) a la esquina inf-der. de la placa',
+      dest: 'PANEL (F_PANEL, esquina inferior derecha de la ROG Strix B550-F)',
+      tip: 'Enrutalo pegado al piso antes de instalar el Antec inferior delantero. Ocultá las letras blancas hacia el exterior o poné un trocito de cinta negra mate para look 100% stealth.',
+      warn: 'Si usás Plan B de ARGB, el cable de Reset/LED se queda en el Hub Sharkoon.'
+    },
+    'io-usbc': {
+      name: 'Cable USB-C Frontal (DESCONECTADO)',
+      cat: 'Sin Cabezal en B550-F', color: '#64748b', layer: 1,
+      origin: 'Puerto USB-C del panel I/O lateral del AK6 RGB',
+      route: 'Se enrolla en un óvalo limpio y se fija con precinto P10 dentro del hueco vacío de la jaula HDD removida',
+      dest: 'SIN CONEXIÓN — La ROG Strix B550-F Gaming WiFi II no posee cabezal interno USB-C (Type-E)',
+      tip: 'Al quitar la jaula HDD te queda espacio de sobra para dejarlo oculto sin generar bulto en la tapa trasera push-pin. Si en el futuro cambiás de mother, ya está listo.',
+      warn: 'Podés cubrir la punta con cinta aisladora o su capuchón plástico para evitar contacto accidental con metal.'
+    },
+
+    /* HUBS */
+    'hub-sharkoon': {
+      name: 'Hub 1 — Controlador Integrado Sharkoon',
+      cat: 'Hub · Arriba Centro (Foto 3)', color: '#10b981', layer: 3,
+      origin: 'Preinstalado de fábrica arriba al centro en Foto 3 (puertos mirando hacia abajo)',
+      route: '4/4 PWM (3× laterales reverse + 1× trasero) · 4/4 ARGB 5V · 1× SATA energía · Sync PWM → CHA_FAN1 · Sync ARGB → Plan A/B',
+      dest: 'Sincronía de chasis (Canal 2 PWM + ARGB 5V)',
+      tip: 'Los 2 ojales horizontales debajo (P4 y P5) ordenan los cables hacia la izquierda (corte techo/CPU) y centro (CHA_FAN1) sin invadir el borde derecho del 8-pin EPS.',
+      warn: 'Dejar siempre libre el margen derecho superior para que el cable EPS 8-pin no pase por encima del PCB.'
+    },
+    'hub-antec': {
+      name: 'Hub 2 — Controlador Antec Prizm X',
+      cat: 'Hub · Centro Trasero (Foto 3)', color: '#3b82f6', layer: 0,
+      origin: 'Pegado con cinta doble faz/velcro sobre la chapa plana que queda al retirar los 2 brackets SSD 2,5"',
+      route: '5/5 ARGB 5V (todos los Antec) · 3/5 PWM (SOLO los 3 del techo) · 1× SATA energía · Sync PWM → CHA_FAN2 · Sync ARGB → ADD_GEN2',
+      dest: 'Techo silencioso independiente (Canal 3) + energía segura para los 5 Antec',
+      tip: 'Es el centro geométrico perfecto: queda equidistante del techo, del cooler CPU, de los fans inferiores y del SATA de la PN850M.',
+      warn: 'Los botones propios del Hub (Modo / Velocidad LED) quedan accesibles apenas sacás la tapa push-pin.'
+    },
+
+    /* HEADERS & DANGER */
+    'hdr-rgb1': {
+      name: '⛔ RGB_HEADER1 (12V 4-pin — PROHIBIDO)',
+      cat: 'PELIGRO · 12V Analógico', color: '#ef4444', layer: 4,
+      origin: 'Esquina superior derecha de la ROG Strix B550-F (blanco/negro 4 pines llenos)',
+      route: 'NO CONECTAR NINGÚN CABLE ARGB 5V AQUÍ',
+      dest: 'Solo tiras LED 12V RGB estándar (no usadas en esta build)',
+      tip: 'Dejalo vacío. Todos tus ventiladores Antec Prizm y Sharkoon son 5V direccionables (3-pin con hueco).',
+      warn: 'Conectar un dispositivo 5V ARGB en un header 12V QUEMA instantáneamente los LEDs de los ventiladores.'
+    },
+    'hdr-rgb2': {
+      name: '⛔ RGB_HEADER2 (12V 4-pin — PROHIBIDO)',
+      cat: 'PELIGRO · 12V Analógico', color: '#ef4444', layer: 4,
+      origin: 'Borde inferior izquierdo de la B550-F (justo a la izquierda del ADD_GEN2)',
+      route: 'NO CONECTAR NINGÚN CABLE ARGB 5V AQUÍ',
+      dest: 'Vacío por seguridad',
+      tip: '¡Ojo al mirar desde abajo con poca luz! Está pegado al ADD_GEN2: el ADD_GEN2 es blanco y tiene UN HUECO en el pin 3.',
+      warn: 'Verificá visualmente el hueco antes de presionar el conector.'
+    },
+    'hdr-addgen2': {
+      name: 'ADD_GEN2 — ÚNICO Header 5V 3-pin ARGB',
+      cat: 'ARGB 5V · Máx. 3,0 A', color: '#ff1e3c', layer: 4,
+      origin: 'Borde inferior centro-izquierda de la B550-F (al lado de RGB_HEADER2)',
+      route: 'Pinout exacto: [+5V | D | (hueco) | GND]',
+      dest: 'Recibe la señal sync de ambos hubs (Plan A con splitter Y) o del Hub Antec (Plan B)',
+      tip: 'Color blanco fácil de distinguir. La señal de datos sale de aquí; la corriente pesada sale de los conectores SATA.',
+      warn: 'Límite del header: 3,0 A (por eso los 5 Antec = 4,0 A pico van siempre alimentados por el Hub Antec con SATA).'
+    },
+    'hdr-cpufan': { name: 'Header CPU_FAN (4-pin)', cat: 'Header Mother · Canal 1', color: '#22d3ee', layer: 3, origin: 'Borde superior sobre RAM', route: 'Recibe PWM del 1× Antec Prizm montado en SE-214-XT', dest: 'Control curva CPU', tip: 'Si CPU_FAN queda vacío la BIOS puede mostrar "CPU Fan Error".', warn: 'No confundir con CPU_OPT (su espejo, queda libre).' },
+    'hdr-cpuopt': { name: 'Header CPU_OPT (4-pin, libre)', cat: 'Header Mother · Espejo', color: '#64748b', layer: 3, origin: 'Borde superior derecho de CPU_FAN', route: 'Espeja la señal de CPU_FAN (sin curva propia)', dest: 'Queda libre en esta configuración', tip: 'Si algún día sumás un segundo fan en la torre SE-214-XT (push-pull), va acá.', warn: '' },
+    'hdr-chafan1': { name: 'Header CHA_FAN1 (4-pin)', cat: 'Header Mother · Canal 2', color: '#10b981', layer: 3, origin: 'Centro-izquierda justo encima de M.2_1', route: 'Recibe sync PWM del Hub Sharkoon', dest: '3× Reverse IN + 1× Rear OUT', tip: 'Conectar antes de montar el cooler/GPU para acceso cómodo.', warn: '' },
+    'hdr-aiopump': { name: 'Header AIO_PUMP (4-pin → PWM)', cat: 'Header Mother · Canal 5', color: '#fb923c', layer: 3, origin: 'Centro-izquierda junto a CHA_FAN1 (sobre M.2_1)', route: 'Recibe PWM directo del Antec Prizm abajo-delantero', dest: 'Curva gaming independiente para GPU', tip: 'Entrar en BIOS → Monitor → Q-Fan → cambiar a PWM Mode.', warn: 'Por defecto opera al 100% fijo si no se cambia a PWM.' },
+    'hdr-chafan2': { name: 'Header CHA_FAN2 (4-pin)', cat: 'Header Mother · Canal 3', color: '#3b82f6', layer: 3, origin: 'Borde derecho debajo de U32G1_12 (USB 3.0) y arriba de los 6× SATA 90°', route: 'Recibe sync PWM del Hub Antec (solo 3 fans techo)', dest: 'Techo OUT @ 700–900 RPM', tip: 'Sale limpio del canal vertical derecho con apenas 1,5 cm visible.', warn: '' },
+    'hdr-chafan3': { name: 'Header CHA_FAN3 (4-pin)', cat: 'Header Mother · Canal 4', color: '#cbd5e1', layer: 3, origin: 'Borde inferior debajo del disipador M.2_2', route: 'Recibe PWM directo del ID-Cooling negro abajo-trasero', dest: 'Bottom-rear IN @ ~900–1100 RPM', tip: 'Conectar justo antes de atornillar el fan inferior trasero.', warn: '' },
+    'hdr-eatx1': { name: 'EATX12V_1 (8-pin CPU)', cat: 'Header Mother · EPS', color: '#f59e0b', layer: 2, origin: 'Esquina sup-izq. de la B550-F', route: 'Desde PN850M por margen derecho trasero (Foto 3)', dest: 'Alimentación principal VRM Ryzen 7 5800XT', tip: 'Obligatorio y suficiente para el 5800XT incluso en boost máximo.', warn: '' },
+    'hdr-eatx2': { name: 'EATX12V_2 (4-pin CPU, opc.)', cat: 'Header Mother · EPS', color: '#f59e0b', layer: 2, origin: 'Junto a EATX12V_1', route: 'Opcional (solo medio conector de un 2° cable EPS 4+4)', dest: 'Estética simétrica / OC extremo', tip: 'La PN850M trae 2× EPS 4+4; podés dejarlo vacío sin pérdida de rendimiento.', warn: '' },
+    'hdr-eatxpwr': { name: 'EATXPWR (24-pin ATX)', cat: 'Header Mother · PSU', color: '#f59e0b', layer: 2, origin: 'Borde derecho superior de la B550-F', route: 'Desde PN850M subiendo plano por el canal vertical', dest: 'Alimentación principal placa madre', tip: 'Curvar a 90° justo al salir del canal vertical.', warn: '' },
+    'hdr-u32': { name: 'U32G1_12 (USB 3.0 19-pin)', cat: 'Header Mother · I/O', color: '#2dd4bf', layer: 1, origin: 'Borde derecho bajo EATXPWR', route: 'Desde panel I/O lateral por canal vertical', dest: '2× USB 3.0 frontales del AK6', tip: 'No forzar el ángulo; cable grueso.', warn: '' },
+    'hdr-aafp': { name: 'AAFP (HD Audio)', cat: 'Header Mother · I/O', color: '#2dd4bf', layer: 1, origin: 'Esquina inf-izq. de la B550-F', route: 'Desde corte inferior trasero', dest: 'Audio combo TRRS del AK6', tip: 'Conectar antes de montar fans abajo.', warn: '' },
+    'hdr-panel': { name: 'PANEL (F_PANEL)', cat: 'Header Mother · I/O', color: '#2dd4bf', layer: 1, origin: 'Esquina inf-der. de la B550-F', route: 'Desde corte inferior delantero', dest: 'Power SW, LED y Reset (si aplica)', tip: 'Seguir serigrafía +/- de la placa.', warn: '' },
+
+    /* HARDWARE & REMOVED */
+    'hw-gpu': {
+      name: 'Gigabyte Radeon RX 6800 XT GAMING OC 16G',
+      cat: 'GPU · 286 × 118 × 58 mm', color: '#ff1e3c', layer: 5,
+      origin: 'Slot PCIEX16_1 reforzado',
+      route: '2× cables PCIe 6+2 separados desde el canal vertical derecho',
+      dest: 'Alimentada directo por la PN850M + soporte anti-sag magnético',
+      tip: 'Cotas reales en el AK6: ~4,5–5 cm libres debajo hacia los fans inferiores y 12,4 cm libres delante hacia el vidrio frontal.',
+      warn: 'Revisá la palanquita Dual BIOS (OC / Silent) antes de atornillar.'
+    },
+    'hw-antisag': {
+      name: 'Soporte Anti-Sag Magnético (AK6)',
+      cat: 'Soporte · Incluido', color: '#94a3b8', layer: 5,
+      origin: 'Base magnética apoyada sobre el túnel PSU (Foto 1)',
+      route: 'Columna vertical alineada frente al borde derecho de la GPU',
+      dest: 'Sostiene la esquina frontal-derecha de la RX 6800 XT nivelada',
+      tip: 'Ajustalo apenas haciendo contacto firme (sin levantar la placa hacia arriba) y lejos de las aspas de los fans.',
+      warn: ''
+    },
+    'hw-cooler': {
+      name: 'ID-Cooling SE-214-XT Black + Antec Prizm',
+      cat: 'Cooler · CPU', color: '#22d3ee', layer: 3,
+      origin: 'Socket AM4 (Ryzen 7 5800XT)',
+      route: 'Ventilador Antec Prizm X 120 enganchado con los alambres originales, soplando hacia el fan trasero (←)',
+      dest: 'PWM → CPU_FAN · ARGB 5V → Hub Antec',
+      tip: 'Rotar el fan para que sus 2 cables salgan arriba-atrás pegados al VRM (0 cm colgando frente al vidrio).',
+      warn: 'Limpiar y aplicar pasta térmica pareja antes de atornillar.'
+    },
+    'hw-m2': {
+      name: 'Samsung 990 EVO Plus NVMe (M.2_1)',
+      cat: 'SSD · PCIe 4.0 x4', color: '#f1f5f9', layer: 0,
+      origin: 'Slot superior M.2_1 (bajo disipador superior)',
+      route: 'Sin cables SATA ni energía extra',
+      dest: 'Directo a líneas PCIe 4.0 del Ryzen 7 5800XT',
+      tip: 'Usa el disipador original ROG Strix para mantener temperaturas bajas.',
+      warn: '¡Recordar quitar el film transparente del pad térmico antes de cerrar!'
+    },
+    'hw-ram': {
+      name: 'Silicon Power Zenith RGB 32 GB (2×16) DDR4 3600',
+      cat: 'RAM · Dual Channel', color: '#ff1e3c', layer: 0,
+      origin: 'Slots A2 y B2 (2° y 4° contando desde el CPU)',
+      route: 'Sin cables; sincronización RGB vía software / rojo sólido',
+      dest: 'Activar D.O.C.P. 3600 MHz en BIOS',
+      tip: 'Los slots correctos en ASUS B550-F para 2 módulos son estrictamente A2 y B2 (los marcados en rojo).',
+      warn: ''
+    },
+    'hw-psu': {
+      name: 'DeepCool PN850M 850W 80+ Gold ATX 3.1',
+      cat: 'PSU · 140 mm Modular', color: '#f59e0b', layer: 0,
+      origin: 'Túnel PSU abajo-derecha (Foto 3)',
+      route: 'Ventilador mirando hacia ABAJO (toma aire frío por el filtro inferior). Conectores modulares hacia la izquierda.',
+      dest: 'Cables necesarios únicamente: 1× 24p, 1× EPS (o 2° opc.), 2× PCIe 6+2 sep., 1× SATA.',
+      tip: 'Su largo compacto de 140 mm deja una bahía amplísima para curvar cables sin tensión.',
+      warn: ''
+    },
+    'rem-hdd': {
+      name: 'Jaula HDD Inferior — REMOVIDA',
+      cat: 'Optimización · Foto 3', color: '#94a3b8', layer: 0,
+      origin: 'Abajo-izquierda en Foto 3 (desatornillada y retirada)',
+      route: 'Al quitarla, queda un gran hueco libre bajo la malla PSU',
+      dest: '1) Respiración libre del Antec inf-delantero · 2) Escondite limpio del USB-C y sobrantes',
+      tip: 'Como no usás discos SATA ni HDD 3,5", quitarla es la mejora #1 del AK6.',
+      warn: ''
+    },
+    'rem-ssd': {
+      name: '2× Brackets SSD 2,5" — REMOVIDOS',
+      cat: 'Optimización · Foto 3', color: '#94a3b8', layer: 0,
+      origin: 'Debajo de la ventana CPU en Foto 3',
+      route: 'Se desatornillan ambos soportes plásticos negros',
+      dest: 'Gana ~5–7 mm extra para la tapa push-pin + deja chapa plana ideal para pegar el Hub Antec',
+      tip: 'No hace falta ningún bracket porque el Samsung 990 EVO Plus es M.2 NVMe directo en la mother.',
+      warn: ''
+    },
+
+    /* FANS */
+    'fan-side': { name: '3× Sharkoon 120 mm Reverse-Blade (IN)', cat: 'Ventiladores · Canal 2', color: '#10b981', layer: 3, origin: 'Lateral frontal (derecha Vista Frontal / izquierda Foto 3)', route: 'Conectados de fábrica 3/4 en el Hub Sharkoon', dest: 'Meten aire frío hacia GPU/VRM (IN) con la cara limpia hacia el vidrio', tip: 'REGLA ESTRICTA en Foto 3: mantener toda la rejilla trasera de estos 3 fans 100% libre de cables.', warn: '' },
+    'fan-rear': { name: '1× Sharkoon 120 mm Trasero (OUT)', cat: 'Ventilador · Canal 2', color: '#10b981', layer: 3, origin: 'Pared trasera del chasis (izq. Frontal / der. Trasera)', route: 'Esquina sup-trasera → conectado de fábrica en Hub Sharkoon (4/4)', dest: 'Expulsa el aire caliente del SE-214-XT hacia atrás', tip: 'No dejar cables sueltos frente a la esquina del disipador VRM.', warn: '' },
+    'fan-top': { name: '3× Antec Prizm X 120 ARGB Techo (OUT)', cat: 'Ventiladores · Canal 3', color: '#3b82f6', layer: 3, origin: 'Techo mallado del AK6 RGB', route: 'Cables salen hacia atrás por corte sup-der. (Frontal) → bajan al Hub Antec (3/5 PWM + 3/5 ARGB)', dest: 'CHA_FAN2 (~700–900 RPM silenciosos) + Rojo Sólido', tip: 'Poner el 8-pin EPS ANTES de montar estos 3 fans.', warn: 'Curva baja para que no le roben aire fresco al cooler del CPU.' },
+    'fan-bot-rear': { name: '1× ID-Cooling 120 mm PWM Negro (IN)', cat: 'Ventilador · Canal 4', color: '#cbd5e1', layer: 3, origin: 'Sobre túnel PSU, posición trasera', route: 'Cable directo 3 cm por corte inferior central → CHA_FAN3', dest: 'Empuja aire fresco hacia la RX 6800 XT (~900–1100 RPM)', tip: 'Montarlo DESPUÉS de enchufar AAFP, ADD_GEN2 y PANEL.', warn: 'Cruceta rígida hacia arriba (aspas mirando abajo).' },
+    'fan-bot-front': { name: '1× Antec Prizm X 120 ARGB Abajo-Delantero (IN)', cat: 'Ventilador · Canal 5', color: '#fb923c', layer: 3, origin: 'Sobre túnel PSU, encima del hueco vacío de la jaula HDD', route: 'PWM → corte inf. delantero → AIO_PUMP [PWM] · ARGB 5V → Hub Antec', dest: 'Inyección directa gaming a la GPU + brillo rojo sólido', tip: 'Doble anillo + aspas translúcidas iluminadas: luce increíble en rojo incluso invertido.', warn: 'Cruceta rígida hacia arriba (aspas mirando abajo).' },
+
+    /* PASS-THROUGHS & ZIP TIES */
+    'cut-top-rear': { name: 'Corte Superior Trasero (EPS 8-pin)', cat: 'Pasacables', color: '#f59e0b', layer: 2, origin: 'Izq. en Foto 1 / Der. en Foto 3 (704..776)', route: 'Pasa únicamente 8-pin EPS (y 4-pin opc.)', dest: 'EATX12V_1 / EATX12V_2', tip: 'Mantiene el cable de potencia del CPU totalmente separado del Hub Sharkoon.', warn: '' },
+    'cut-top-mid': { name: 'Corte Superior Central (CHA_FAN1 / CPU)', cat: 'Pasacables', color: '#10b981', layer: 3, origin: 'Centro en Fotos 1 y 3 (576..657 trasera)', route: 'Pasa cable sync PWM Hub Sharkoon y cables de fan trasero/CPU', dest: 'CHA_FAN1 / CPU_FAN', tip: 'Usar ojal P4/P5 arriba para tensión justa.', warn: '' },
+    'cut-top-front': { name: 'Corte Superior Frontal (Techo + ARGB CPU)', cat: 'Pasacables', color: '#3b82f6', layer: 3, origin: 'Der. en Foto 1 / Izq. en Foto 3 (473..556 trasera)', route: 'Reúne los 3× PWM + 3× ARGB de los Antec del techo y ARGB del cooler CPU', dest: 'Hub Antec (centro Foto 3)', tip: 'Agrupar con precinto fino detrás del borde superior antes de bajar.', warn: '' },
+    'cut-vert': { name: 'Canal Vertical Principal (2 aberturas)', cat: 'Pasacables Principal', color: '#f59e0b', layer: 7, origin: 'Entre mother ATX y 3 fans laterales (x≈414..460 trasera)', route: 'Arriba: 24-pin ATX + USB 3.0 + CHA_FAN2 · Abajo: 2× 8-pin PCIe en diagonal corta a GPU', dest: 'Borde derecho de la B550-F y RX 6800 XT', tip: 'Tiene 3 ojales metálicos alineados (P1/P2/P3) para aplanar cables como una cinta negra.', warn: 'No dejar que ningún cable sobresalga sobre los 3 fans laterales.' },
+    'zip-p1': { name: 'Precinto P1 — Ojal Vertical Superior', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Ojal metálico superior del canal vertical', route: 'Sujeta el mazo de techo + 24-pin antes de doblar hacia la mother', dest: 'Tensión limpia', tip: 'No apretar demasiado el plástico del precinto.', warn: '' },
+    'zip-p2': { name: 'Precinto P2 — Ojal Vertical Central', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Ojal metálico central del canal vertical', route: 'Une planos 24-pin + USB 3.0 + CHA_FAN2 + desvío de 2× PCIe hacia GPU', dest: 'Tope plano contra la chapa', tip: 'La clave para que el costado del vidrio parezca armado profesional.', warn: '' },
+    'zip-p3': { name: 'Precinto P3 — Ojal Vertical Inferior', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Ojal metálico inferior del canal vertical', route: 'Ancla la entrada del USB 3.0, PANEL y desvío 2× PCIe desde el túnel PSU', dest: 'Evita que suba tirón', tip: '', warn: '' },
+    'zip-p4': { name: 'Precinto P4 — Ojal Sup-Izq. bajo Hub Sharkoon', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Ojal horizontal bajo lado izq. del Hub Sharkoon', route: 'Agrupa los cables de los 3 Antec del techo bajando al Hub Antec', dest: 'Bajada limpia al centro', tip: '', warn: '' },
+    'zip-p5': { name: 'Precinto P5 — Ojal Sup-Der. bajo Hub Sharkoon', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Ojal horizontal bajo lado der. del Hub Sharkoon', route: 'Ordena los cables sobrantes del fan trasero + SATA del Hub Sharkoon', dest: 'Deja despejada la ventana CPU', tip: '', warn: '' },
+    'zip-p6': { name: 'Precinto P6 — Borde Trasero Derecho (EPS)', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Ojal vertical derecho (margen x≈824 en Foto 3)', route: 'Fija el 8-pin EPS subiendo en línea perfectamente recta desde la PN850M', dest: 'Corte superior derecho', tip: 'Estética recta total en Foto 3.', warn: '' },
+    'zip-p7': { name: 'Precinto P7 — Ojal Izq. sobre Hub Antec', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Ojal horizontal sobre el antiguo bracket SSD izq.', route: 'Peina el tronco que baja del techo hacia los 5 puertos ARGB / 3 PWM del Hub Antec', dest: 'Evita cruce por la ventana CPU', tip: '', warn: '' },
+    'zip-p8': { name: 'Precinto P8 — Ojal Der. sobre Hub Antec', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Ojal horizontal sobre el antiguo bracket SSD der.', route: 'Sujeta el SATA vertical que une Hub Antec ↔ Hub Sharkoon y el retorno de AIO_PUMP', dest: 'Queda <12 mm de espesor', tip: '', warn: '' },
+    'zip-p9': { name: 'Precinto P9 — Borde Inferior Central', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Puente inferior entre cortes (Foto 3)', route: 'Agrupa ADD_GEN2 sync, retorno de AAFP y cable PWM del Antec inf-delantero', dest: 'Alineado al ras del túnel PSU', tip: '', warn: '' },
+    'zip-p10': { name: 'Precinto P10 — Bulto Oculto USB-C + Sobrantes', cat: 'Amarre · Foto 3', color: '#eab308', layer: 7, origin: 'Hueco vacío de la jaula HDD removida (abajo-izq. Foto 3)', route: 'Sujeta enrollado el cable USB-C desconectado y el largo extra de los cables PWM/SATA', dest: 'Lejos de las aspas del Antec inferior', tip: 'Amarrá hacia la pared frontal para dejar libre el pozo de aire bajo el Antec.', warn: '' }
+  };
+
+  /* =====================================================================
+     2. STATE & PERSISTENCE
+  ===================================================================== */
+  let state = {
+    view: 'dual',      // front | rear | dual
+    mode: 'wizard',    // wizard | layers
+    step: 1,           // 1..8
+    layersOn: [true, true, true, true, true, true, true, true],
+    sil: 'xray',       // opaque | xray | hidden
+    removed: true,     // show ghost silhouettes of HDD cage & 2.5" brackets
+    plan: 'a',         // a (splitter Y) | b (reset button)
+    pinnedId: null,
+    hoverId: null,
+    checks: {},
+    biosChecks: {},
+    zoom: 1,
+    panX: 0,
+    panY: 0
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s.checks) state.checks = s.checks;
+        if (s.biosChecks) state.biosChecks = s.biosChecks;
+        if (typeof s.step === 'number' && s.step >= 1 && s.step <= 8) state.step = s.step;
+        if (s.plan === 'a' || s.plan === 'b') state.plan = s.plan;
+      }
+    } catch (_) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        checks: state.checks,
+        biosChecks: state.biosChecks,
+        step: state.step,
+        plan: state.plan
+      }));
+    } catch (_) {}
+  }
+
+  /* =====================================================================
+     3. SVG HELPERS
+  ===================================================================== */
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function txt(parent, x, y, content, attrs = {}) {
+    const t = el('text', Object.assign({ x, y, class: 'svg-label' }, attrs), parent);
+    t.textContent = content;
+    return t;
+  }
+
+  function pill(parent, x, y, label, bg = '#131720', stroke = '#384154', textColor = '#f1f5f9', id = null, fontSize = 9.5) {
+    const w = Math.max(28, label.length * (fontSize * 0.63) + 10);
+    const h = fontSize + 6;
+    const g = el('g', id ? { 'data-id': id } : {}, parent);
+    el('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 4, fill: bg, stroke, 'stroke-width': 1.1 }, g);
+    txt(g, x, y + fontSize * 0.34, label, { 'text-anchor': 'middle', 'font-size': fontSize, fill: textColor, class: 'svg-label' });
+    return g;
+  }
+
+  function drawFanFrontFace(parent, cx, cy, size, opts = {}) {
+    // Square 120mm fan seen from the front/back face
+    const r = size / 2;
+    const g = el('g', opts.id ? { 'data-id': opts.id } : {}, parent);
+    // Outer frame
+    el('rect', {
+      x: cx - r, y: cy - r, width: size, height: size, rx: 10,
+      fill: opts.frameFill || '#151921',
+      stroke: opts.stroke || '#334155', 'stroke-width': 1.8
+    }, g);
+    // Corner screw mounts
+    const sc = r - 11;
+    [[-sc,-sc],[sc,-sc],[-sc,sc],[sc,sc]].forEach(([dx, dy]) => {
+      el('circle', { cx: cx + dx, cy: cy + dy, r: 4.5, fill: '#0b0d12', stroke: '#475569', 'stroke-width': 1 }, g);
+    });
+    // ARGB Outer Halo
+    if (opts.argb) {
+      el('circle', { cx, cy, r: r - 10, fill: '#0e1118', stroke: '#ff1e3c', 'stroke-width': 4.5, opacity: 0.9 }, g);
+      el('circle', { cx, cy, r: r - 15, fill: 'none', stroke: '#ff6b81', 'stroke-width': 1.2, opacity: 0.7 }, g);
+    } else {
+      el('circle', { cx, cy, r: r - 10, fill: '#0e1118', stroke: '#252b38', 'stroke-width': 2 }, g);
+    }
+    // Curved blades (9 blades)
+    const blades = opts.blades || 9;
+    for (let i = 0; i < blades; i++) {
+      const ang = (i * 360) / blades;
+      const rad = opts.reverse ? -1 : 1;
+      el('path', {
+        d: `M 0 -16 C ${16 * rad} -24, ${26 * rad} -46, ${6 * rad} ${-(r - 17)} C ${-10 * rad} ${-(r - 18)}, ${-6 * rad} -32, 0 -16 Z`,
+        fill: opts.argb ? 'rgba(255, 30, 60, 0.28)' : '#334155',
+        stroke: opts.argb ? 'rgba(255, 110, 130, 0.55)' : '#475569',
+        'stroke-width': 0.9,
+        transform: `translate(${cx},${cy}) rotate(${ang})`
+      }, g);
+    }
+    // Rear strut X cross when viewed from rear (Foto 3)
+    if (opts.rearStruts) {
+      const s = r - 12;
+      el('path', {
+        d: `M ${cx - s * 0.7} ${cy - s * 0.7} L ${cx + s * 0.7} ${cy + s * 0.7} M ${cx + s * 0.7} ${cy - s * 0.7} L ${cx - s * 0.7} ${cy + s * 0.7}`,
+        stroke: '#1f2633', 'stroke-width': 5.5, 'stroke-linecap': 'round'
+      }, g);
+    }
+    // Center hub
+    el('circle', { cx, cy, r: 22, fill: opts.rearStruts ? '#252b38' : '#11151d', stroke: opts.argb ? '#ff1e3c' : '#475569', 'stroke-width': 1.8 }, g);
+    if (opts.hubText) {
+      txt(g, cx, cy + 3, opts.hubText, { 'text-anchor': 'middle', 'font-size': 8.5, fill: '#e2e8f0' });
+    }
+    // Cable exit corner dot
+    if (opts.exitCorner) {
+      const [ex, ey] = opts.exitCorner;
+      el('circle', { cx: cx + ex, cy: cy + ey, r: 4.5, fill: opts.exitColor || '#10b981', stroke: '#090a0d', 'stroke-width': 1.4 }, g);
+    }
+    return g;
+  }
+
+  function drawFanEdge(parent, x, y, w, h, opts = {}) {
+    // Side-profile 120mm fan (thickness 25mm)
+    const g = el('g', opts.id ? { 'data-id': opts.id } : {}, parent);
+    el('rect', { x, y, width: w, height: h, rx: 5, fill: '#151921', stroke: opts.argb ? '#ff1e3c' : '#475569', 'stroke-width': 1.5 }, g);
+    if (opts.argb) {
+      // Double LED ring strips visible on edge
+      el('rect', { x: x + 3, y: y + 3, width: w - 6, height: 3.5, rx: 1.5, fill: '#ff1e3c', opacity: 0.9 }, g);
+      el('rect', { x: x + 3, y: y + h - 6.5, width: w - 6, height: 3.5, rx: 1.5, fill: '#ff1e3c', opacity: 0.9 }, g);
+    }
+    // Stripes suggesting blades inside
+    const horiz = w > h;
+    if (horiz) {
+      for (let bx = x + 16; bx < x + w - 12; bx += 14) {
+        el('line', { x1: bx, y1: y + 7, x2: bx + 6, y2: y + h - 7, stroke: opts.argb ? 'rgba(255,100,120,.45)' : '#475569', 'stroke-width': 2 }, g);
+      }
+      if (opts.strutTop) {
+        // Remind user bottom fans have rigid frame UP
+        el('line', { x1: x + 8, y1: y + 2.5, x2: x + w - 8, y2: y + 2.5, stroke: '#94a3b8', 'stroke-width': 3 }, g);
+      }
+    } else {
+      for (let by = y + 14; by < y + h - 10; by += 14) {
+        el('line', { x1: x + 7, y1: by, x2: x + w - 7, y2: by + 6, stroke: opts.argb ? 'rgba(255,100,120,.45)' : '#475569', 'stroke-width': 2 }, g);
+      }
+    }
+    if (opts.label) {
+      txt(g, x + w / 2, y + h / 2 + 3.5, opts.label, { 'text-anchor': 'middle', 'font-size': 9.2, fill: '#f8fafc', transform: horiz ? '' : `rotate(-90 ${x + w / 2} ${y + h / 2})` });
+    }
+    return g;
+  }
+
+  function addArrowDefs(svg, prefix) {
+    const defs = el('defs', {}, svg);
+    // Mesh pattern
+    const pat = el('pattern', { id: `${prefix}-mesh`, width: 8, height: 8, patternUnits: 'userSpaceOnUse' }, defs);
+    el('circle', { cx: 2, cy: 2, r: 1.1, fill: '#1f2532' }, pat);
+    el('circle', { cx: 6, cy: 6, r: 1.1, fill: '#1f2532' }, pat);
+    // Airflow arrows
+    const mk = (id, color) => {
+      const m = el('marker', { id: `${prefix}-${id}`, viewBox: '0 0 10 10', refX: 7, refY: 5, markerWidth: 6.5, markerHeight: 6.5, orient: 'auto-start-reverse' }, defs);
+      el('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: color }, m);
+    };
+    mk('ain', '#38bdf8');
+    mk('aout', '#ff1e3c');
+    mk('glow', '#ff1e3c');
+    // Subtle glow filter for LEDs
+    const flt = el('filter', { id: `${prefix}-led`, x: '-30%', y: '-30%', width: '160%', height: '160%' }, defs);
+    el('feGaussianBlur', { stdDeviation: 3, result: 'b' }, flt);
+    const merge = el('feMerge', {}, flt);
+    el('feMergeNode', { in: 'b' }, merge);
+    el('feMergeNode', { in: 'SourceGraphic' }, merge);
+    // ROG diagonal sheen
+    const lg = el('linearGradient', { id: `${prefix}-pcb`, x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#181c23' }, lg);
+    el('stop', { offset: '100%', 'stop-color': '#0f1217' }, lg);
+  }
+
+  function addWire(parent, d, color, width, id, extra = {}) {
+    const g = el('g', { 'data-id': id }, parent);
+    // Invisible wide hit area for effortless hover/tap on mobile
+    el('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': Math.max(12, width + 8), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    // Subtle dark casing outline for legibility over hardware
+    el('path', { d, fill: 'none', stroke: 'rgba(9,10,13,0.85)', 'stroke-width': width + 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    // Actual colored wire
+    const p = el('path', Object.assign({
+      d, fill: 'none', stroke: color, 'stroke-width': width,
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+    }, extra), g);
+    return g;
+  }
+
+  /* =====================================================================
+     4. BUILD FRONT SVG (Fotos 1 y 2)
+  ===================================================================== */
+  function buildFrontSVG() {
+    const svg = document.getElementById('svg-front');
+    addArrowDefs(svg, 'f');
+
+    // Compass header
+    txt(svg, 110, 42, '← PARTE TRASERA (I/O Mother · Fan OUT)', { 'font-size': 11, fill: '#94a3b8' });
+    txt(svg, 868, 42, 'FRENTE (Vidrio Panorámico) →', { 'text-anchor': 'end', 'font-size': 11, fill: '#94a3b8' });
+
+    // Outer Chassis Frame (Sharkoon AK6 RGB Black)
+    const ch = el('g', { id: 'f-chassis' }, svg);
+    // Feet
+    el('path', { d: 'M102 925 L120 957 L202 957 L214 925 Z', fill: '#181c24', stroke: '#334155', 'stroke-width': 1.5 }, ch);
+    el('path', { d: 'M758 925 L770 957 L852 957 L870 925 Z', fill: '#181c24', stroke: '#334155', 'stroke-width': 1.5 }, ch);
+    // Outer shell
+    el('rect', { x: 97, y: 65, width: 781, height: 860, rx: 6, fill: '#12151c', stroke: '#3b4456', 'stroke-width': 2.5 }, ch);
+    // Top mesh strip
+    el('rect', { x: 125, y: 72, width: 730, height: 32, fill: 'url(#f-mesh)', stroke: '#2a3242', 'stroke-width': 1.2 }, ch);
+    // Rear wall inner & 7 PCIe expansion slots
+    el('rect', { x: 108, y: 104, width: 62, height: 636, fill: '#0e1117', stroke: '#252b38' }, ch);
+    for (let i = 0; i < 7; i++) {
+      el('rect', { x: 132, y: 462 + i * 32, width: 32, height: 22, rx: 2, fill: 'url(#f-mesh)', stroke: '#475569', 'stroke-width': 1 }, ch);
+    }
+    // Panoramic front glass pane (no corner pillar)
+    el('rect', { x: 856, y: 68, width: 19, height: 676, fill: 'rgba(148,163,184,0.08)', stroke: 'rgba(226,232,240,0.28)', 'stroke-width': 1.2 }, ch);
+    el('line', { x1: 861, y1: 110, x2: 861, y2: 710, stroke: 'rgba(255,255,255,0.2)', 'stroke-width': 2 }, ch);
+
+    // Interior motherboard tray background
+    el('rect', { x: 170, y: 104, width: 686, height: 640, fill: '#141820' }, ch);
+
+    // Top Cutouts (mirror of Photo 3: rear=473..556/576..657/704..776 -> front=208..280, 327..408, 428..511)
+    el('rect', { x: 206, y: 178, width: 74, height: 32, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-top-rear' }, ch);
+    el('rect', { x: 326, y: 178, width: 82, height: 32, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-top-mid' }, ch);
+    el('rect', { x: 428, y: 178, width: 84, height: 32, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-top-front' }, ch);
+
+    // Vertical main cable channel (mirror of Photo 3 x=414..460 -> x=524..570)
+    el('rect', { x: 528, y: 215, width: 42, height: 241, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-vert' }, ch);
+    el('rect', { x: 528, y: 491, width: 42, height: 191, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-vert' }, ch);
+
+    // Bottom 3 cutouts over PSU shroud (mirror)
+    el('rect', { x: 195, y: 694, width: 82, height: 22, rx: 3, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.2 }, ch);
+    el('rect', { x: 312, y: 694, width: 120, height: 22, rx: 3, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.2 }, ch);
+    el('rect', { x: 454, y: 694, width: 88, height: 22, rx: 3, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.2 }, ch);
+
+    // PSU Shroud (bottom)
+    el('rect', { x: 100, y: 718, width: 775, height: 28, fill: 'url(#f-mesh)', stroke: '#334155', 'stroke-width': 1.3 }, ch);
+    el('rect', { x: 97, y: 746, width: 781, height: 179, fill: '#1a1e27', stroke: '#3b4456', 'stroke-width': 1.8 }, ch);
+    el('line', { x1: 100, y1: 746, x2: 874, y2: 746, stroke: '#475569', 'stroke-width': 1.2 }, ch);
+    // Subtle shroud label (bottom center, clear of USB-C coil & I/O panel)
+    txt(ch, 480, 902, 'TÚNEL PSU  (DeepCool PN850M 140 mm · Vent. abajo · Jaula HDD REMOVIDA)', { 'text-anchor': 'middle', 'font-size': 9.6, fill: '#64748b' });
+
+    // Front I/O Panel on shroud (exact Photo 1 location: x=584..828, y=766..806)
+    const io = el('g', { id: 'f-io-box' }, ch);
+    el('rect', { x: 584, y: 766, width: 244, height: 42, rx: 5, fill: '#0e1117', stroke: '#475569', 'stroke-width': 1.5 }, io);
+    // USB-C (disconnected)
+    el('rect', { x: 597, y: 781, width: 22, height: 9, rx: 4, fill: '#1e293b', stroke: '#64748b', 'stroke-width': 1.3, 'data-id': 'io-usbc' }, io);
+    txt(io, 608, 801, 'USB-C', { 'text-anchor': 'middle', 'font-size': 7, fill: '#94a3b8' });
+    // TRRS audio
+    el('circle', { cx: 639, cy: 785, r: 5.5, fill: '#0b0d12', stroke: '#2dd4bf', 'stroke-width': 1.5, 'data-id': 'io-aafp' }, io);
+    txt(io, 639, 801, 'TRRS', { 'text-anchor': 'middle', 'font-size': 7, fill: '#2dd4bf' });
+    // 2× USB 3.0
+    [664, 704].forEach(bx => {
+      el('rect', { x: bx, y: 779, width: 26, height: 11, rx: 1.5, fill: '#0f2933', stroke: '#2dd4bf', 'stroke-width': 1.4, 'data-id': 'io-usb3' }, io);
+      el('rect', { x: bx + 3, y: 782, width: 20, height: 3, fill: '#2dd4bf', opacity: 0.7 }, io);
+    });
+    txt(io, 697, 801, '2× USB 3.0', { 'text-anchor': 'middle', 'font-size': 7, fill: '#2dd4bf' });
+    // LED + Reset/LED + Power
+    el('circle', { cx: 749, cy: 785, r: 2.5, fill: '#ff1e3c' }, io);
+    el('rect', { x: 765, y: 779, width: 16, height: 12, rx: 2, fill: '#1e2430', stroke: '#2dd4bf', 'stroke-width': 1.2, 'data-id': 'io-panel' }, io);
+    txt(io, 773, 801, 'RST', { 'text-anchor': 'middle', 'font-size': 7, fill: '#2dd4bf' });
+    el('rect', { x: 795, y: 776, width: 20, height: 18, rx: 3, fill: '#1e2430', stroke: '#ff1e3c', 'stroke-width': 1.4, 'data-id': 'io-panel' }, io);
+    txt(io, 805, 801, 'PWR', { 'text-anchor': 'middle', 'font-size': 7, fill: '#f8fafc' });
+    txt(io, 706, 759, 'PANEL I/O LATERAL (LADO VIDRIO FRONTAL)', { 'text-anchor': 'middle', 'font-size': 8.2, fill: '#94a3b8' });
+
+    // ====================================================
+    // 3× SIDE SHARKOON REVERSE FANS (right in Front View)
+    // ====================================================
+    const sideFans = el('g', { id: 'f-side-fans', 'data-id': 'fan-side' }, ch);
+    [206, 412, 618].forEach((cy, idx) => {
+      drawFanFrontFace(sideFans, 686, cy, 194, { argb: true, reverse: true, hubText: `IN ${idx + 1}`, exitCorner: [-78, -78], exitColor: '#10b981' });
+    });
+    // Vertical fan rail frame
+    el('rect', { x: 583, y: 108, width: 206, height: 608, rx: 6, fill: 'none', stroke: '#334155', 'stroke-width': 2 }, sideFans);
+    pill(sideFans, 686, 158, '3× SHARKOON REVERSE (IN)', '#101319', '#10b981', '#6ee7b7', 'fan-side', 8.0);
+
+    // ====================================================
+    // LAYER 0: MOTHERBOARD (ASUS ROG Strix B550-F Gaming WiFi II)
+    // ====================================================
+    const l0 = el('g', { class: 'layer-group', 'data-layer': '0' }, svg);
+    // ATX PCB
+    el('rect', { x: 174, y: 216, width: 370, height: 476, rx: 4, fill: 'url(#f-pcb)', stroke: '#3f4756', 'stroke-width': 2 }, l0);
+    // I/O Shroud + ROG Eye (red LED)
+    el('path', { d: 'M174 220 L242 220 L242 414 L204 414 L174 374 Z', fill: '#1a1f29', stroke: '#334155', 'stroke-width': 1.4 }, l0);
+    el('path', { d: 'M192 292 L226 276 L218 326 L195 316 Z', fill: 'none', stroke: '#ff1e3c', 'stroke-width': 2.2, filter: 'url(#f-led)' }, l0);
+    txt(l0, 207, 360, 'ROG', { 'text-anchor': 'middle', 'font-size': 10, fill: '#ff1e3c', transform: 'rotate(-90 207 360)' });
+    // Top VRM heatsink
+    el('rect', { x: 274, y: 222, width: 112, height: 42, rx: 3, fill: '#222834', stroke: '#475569', 'stroke-width': 1.2 }, l0);
+    // Diagonal heatsink cuts
+    for (let hx = 288; hx < 372; hx += 18) {
+      el('line', { x1: hx, y1: 224, x2: hx + 18, y2: 262, stroke: '#101319', 'stroke-width': 3 }, l0);
+    }
+    // AM4 Socket (text positioned high so SE-214-XT label at y=370 stays clear in X-Ray)
+    el('rect', { x: 294, y: 296, width: 84, height: 84, rx: 3, fill: '#242a36', stroke: '#64748b', 'stroke-width': 1.5 }, l0);
+    txt(l0, 336, 316, 'AM4', { 'text-anchor': 'middle', 'font-size': 10.5, fill: '#cbd5e1' });
+    txt(l0, 336, 329, '5800XT', { 'text-anchor': 'middle', 'font-size': 9, fill: '#94a3b8' });
+
+    // 4× DDR4 RAM Slots (A1, A2, B1, B2) -> A2 & B2 lit solid red!
+    const ramG = el('g', { 'data-id': 'hw-ram' }, l0);
+    [414, 430, 446, 462].forEach((rx, idx) => {
+      const pop = (idx === 1 || idx === 3); // A2 & B2
+      el('rect', {
+        x: rx, y: 256, width: 10, height: 184, rx: 2,
+        fill: pop ? '#291219' : '#141820',
+        stroke: pop ? '#ff1e3c' : '#334155',
+        'stroke-width': pop ? 1.8 : 1
+      }, ramG);
+      if (pop) {
+        el('rect', { x: rx + 2.5, y: 264, width: 5, height: 168, rx: 1.5, fill: '#ff1e3c', opacity: 0.78 }, ramG);
+      }
+    });
+    txt(ramG, 443, 452, 'A2·B2', { 'text-anchor': 'middle', 'font-size': 8.2, fill: '#ff6b81' });
+
+    // M.2_1 heatsink + Samsung 990 EVO Plus
+    const m2g = el('g', { 'data-id': 'hw-m2' }, l0);
+    el('rect', { x: 244, y: 444, width: 146, height: 30, rx: 3, fill: '#232936', stroke: '#94a3b8', 'stroke-width': 1.2 }, m2g);
+    txt(m2g, 317, 463, 'M.2_1 · 990 EVO+', { 'text-anchor': 'middle', 'font-size': 8.6, fill: '#f1f5f9' });
+
+    // PCIEX16_1 reinforced slot
+    el('rect', { x: 238, y: 486, width: 158, height: 12, rx: 2, fill: '#1b2029', stroke: '#cbd5e1', 'stroke-width': 1.8 }, l0);
+    // Secondary PCIe slots
+    el('rect', { x: 238, y: 582, width: 145, height: 10, rx: 2, fill: '#161a22', stroke: '#475569', 'stroke-width': 1 }, l0);
+    // M.2_2 bottom heatsink
+    el('rect', { x: 300, y: 632, width: 192, height: 24, rx: 3, fill: '#1f2430', stroke: '#3f4756', 'stroke-width': 1.1 }, l0);
+    txt(l0, 396, 648, 'M.2_2 (libre)', { 'text-anchor': 'middle', 'font-size': 8.2, fill: '#64748b' });
+    // Chipset B550 heatsink + ROG accent line
+    el('path', { d: 'M408 518 L508 518 L508 618 L442 618 L408 584 Z', fill: '#1d222e', stroke: '#475569', 'stroke-width': 1.3 }, l0);
+    el('line', { x1: 422, y1: 588, x2: 500, y2: 540, stroke: '#ff1e3c', 'stroke-width': 2.2 }, l0);
+    txt(l0, 456, 602, 'STRIX', { 'text-anchor': 'middle', 'font-size': 9, fill: '#cbd5e1' });
+    // SupremeFX audio caps
+    for (let cy = 626; cy <= 674; cy += 12) {
+      el('circle', { cx: 194, cy, r: 4, fill: '#ca8a04', stroke: '#713f12', 'stroke-width': 0.8 }, l0);
+    }
+    // 6× SATA 90° ports (below CHA_FAN2)
+    el('rect', { x: 525, y: 544, width: 18, height: 74, rx: 2, fill: '#11151d', stroke: '#64748b', 'stroke-width': 1.2 }, l0);
+    txt(l0, 520, 584, 'SATA×6', { 'text-anchor': 'end', 'font-size': 7.2, fill: '#64748b' });
+    // Q-LEDs
+    ['#f59e0b', '#ef4444', '#f8fafc', '#22c55e'].forEach((c, i) => {
+      el('circle', { cx: 534, cy: 266 + i * 9, r: 2.3, fill: c, opacity: 0.7 }, l0);
+    });
+
+    // Motherboard Headers (exact Photo 2 coordinates)
+    const hdrPin = (parent, x, y, w, h, color, id, labelText, lx, ly, anchor = 'middle') => {
+      const g = el('g', { 'data-id': id }, parent);
+      el('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 2, fill: '#0b0d12', stroke: color, 'stroke-width': 1.8 }, g);
+      if (labelText) {
+        txt(g, lx, ly, labelText, { 'text-anchor': anchor, 'font-size': 7.4, fill: color });
+      }
+      return g;
+    };
+
+    // Top edge headers (labels placed inside/below edge, clear of EPS wire & pill)
+    hdrPin(l0, 232, 224, 16, 12, '#f59e0b', 'hdr-eatx2', '4p', 228, 240);
+    hdrPin(l0, 256, 224, 24, 12, '#f59e0b', 'hdr-eatx1', '8p', 256, 240);
+    hdrPin(l0, 434, 224, 16, 10, '#22d3ee', 'hdr-cpufan', 'CPU_FAN', 426, 240);
+    hdrPin(l0, 458, 224, 16, 10, '#64748b', 'hdr-cpuopt', 'OPT', 468, 240);
+    // DANGER RGB_HEADER1 (12V 4-pin)
+    const rg1 = hdrPin(l0, 524, 226, 18, 11, '#ef4444', 'hdr-rgb1', '', 0, 0);
+    const rg1p = el('g', { class: 'danger-pulse', 'data-id': 'hdr-rgb1' }, rg1);
+    pill(rg1p, 502, 204, '⛔ 12V RGB1', '#2a0b0e', '#ef4444', '#fef08a', 'hdr-rgb1', 7.6);
+
+    // Center-left headers (just above M.2_1, visible through X-Ray silhouettes!)
+    hdrPin(l0, 294, 428, 18, 10, '#10b981', 'hdr-chafan1', 'CHA_FAN1', 274, 416, 'middle');
+    hdrPin(l0, 326, 428, 18, 10, '#fb923c', 'hdr-aiopump', 'AIO_PUMP', 346, 416, 'middle');
+
+    // Right edge headers
+    hdrPin(l0, 533, 352, 16, 62, '#f59e0b', 'hdr-eatxpwr', '24-pin', 506, 356, 'end');
+    hdrPin(l0, 532, 444, 16, 44, '#2dd4bf', 'hdr-u32', 'USB3.0', 508, 447, 'end');
+    hdrPin(l0, 530, 514, 16, 12, '#3b82f6', 'hdr-chafan2', 'CHA_FAN2', 508, 516, 'end');
+
+    // Bottom edge headers (L→R exact Photo 2)
+    hdrPin(l0, 198, 682, 20, 11, '#2dd4bf', 'hdr-aafp', 'AAFP', 198, 666);
+    hdrPin(l0, 238, 682, 18, 10, '#475569', null, 'TB', 238, 666);
+    // DANGER RGB_HEADER2 (12V 4-pin)
+    const rg2 = hdrPin(l0, 272, 682, 18, 11, '#ef4444', 'hdr-rgb2', '', 0, 0);
+    pill(rg2, 260, 709, '⛔ 12V', '#2a0b0e', '#ef4444', '#fef08a', 'hdr-rgb2', 7.2);
+    // ADD_GEN2 (ONLY 5V 3-pin ARGB!) — shifted slightly left-up clear of CLR
+    const ag2 = hdrPin(l0, 308, 682, 18, 11, '#ff1e3c', 'hdr-addgen2', '', 0, 0);
+    el('rect', { x: 299, y: 676.5, width: 18, height: 11, rx: 2, fill: '#fff', stroke: '#ff1e3c', 'stroke-width': 2 }, ag2);
+    pill(ag2, 290, 656, 'ADD_GEN2 5V', '#2b0910', '#ff1e3c', '#ffe4e6', 'hdr-addgen2', 6.8);
+    // CLRTC / T_SENSOR
+    hdrPin(l0, 352, 682, 16, 9, '#475569', null, 'CLR', 352, 666);
+    // CHA_FAN3 (below M.2_2)
+    hdrPin(l0, 396, 682, 18, 11, '#cbd5e1', 'hdr-chafan3', 'CHA_FAN3', 396, 666);
+    // USB 2.0 headers
+    hdrPin(l0, 438, 682, 20, 10, '#475569', null, 'USB2', 438, 666);
+    hdrPin(l0, 470, 682, 20, 10, '#475569', null, 'USB2', 470, 666);
+    // PANEL (F_PANEL)
+    hdrPin(l0, 514, 682, 28, 11, '#2dd4bf', 'hdr-panel', 'PANEL', 514, 666);
+
+    // ====================================================
+    // LAYER 1: FRONT I/O WIRES (AAFP, PANEL, USB 3.0, USB-C stowed)
+    // ====================================================
+    const l1 = el('g', { class: 'layer-group', 'data-layer': '1' }, svg);
+    // AAFP up from bottom-left cutout
+    addWire(l1, 'M 218 712 L 218 702 Q 218 692 198 692 L 198 686', '#2dd4bf', 3.4, 'io-aafp');
+    // PANEL up from bottom-right cutout
+    addWire(l1, 'M 514 712 L 514 686', '#2dd4bf', 3.4, 'io-panel');
+    // USB 3.0 exiting vertical channel into U32G1_12
+    addWire(l1, 'M 556 444 L 538 444', '#2dd4bf', 5.2, 'io-usb3');
+    // USB-C coil indicator inside PSU shroud
+    const usbcCoil = el('g', { 'data-id': 'io-usbc' }, l1);
+    el('path', { d: 'M 608 796 L 608 824 Q 608 848 560 848 L 495 848', fill: 'none', stroke: '#64748b', 'stroke-width': 2.6, 'stroke-dasharray': '5 4' }, usbcCoil);
+    el('ellipse', { cx: 472, cy: 848, rx: 22, ry: 12, fill: '#12161f', stroke: '#64748b', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, usbcCoil);
+    txt(usbcCoil, 472, 851, 'USB-C', { 'text-anchor': 'middle', 'font-size': 7.5, fill: '#94a3b8' });
+
+    // ====================================================
+    // LAYER 2: MAIN PSU POWER (24-pin, EPS 8-pin, SATA behind)
+    // ====================================================
+    const l2 = el('g', { class: 'layer-group', 'data-layer': '2' }, svg);
+    // 24-pin ATX emerging from vertical channel straight to EATXPWR
+    addWire(l2, 'M 564 352 L 540 352', '#f59e0b', 9.5, 'cable-24pin');
+    pill(l2, 560, 326, '24-pin', '#1c1709', '#f59e0b', '#fcd34d', 'cable-24pin', 8);
+    // EPS 8-pin dropping cleanly from top-left cutout straight into EATX12V_1
+    addWire(l2, 'M 256 184 L 256 220', '#f59e0b', 6.5, 'cable-eps8');
+    pill(l2, 243, 160, 'EPS 8p', '#1c1709', '#f59e0b', '#fcd34d', 'cable-eps8', 7.8);
+
+    // ====================================================
+    // LAYER 3: FANS & 5 INDEPENDENT PWM CHANNELS
+    // ====================================================
+    const l3 = el('g', { class: 'layer-group', 'data-layer': '3' }, svg);
+    // 3× Antec Prizm X 120 top (OUT)
+    [194, 412, 630].forEach((tx, idx) => {
+      drawFanEdge(l3, tx, 106, 206, 36, { argb: true, id: 'fan-top', label: `TECHO ${idx + 1} · OUT` });
+    });
+    // 1× Sharkoon Rear (OUT)
+    drawFanEdge(l3, 138, 212, 34, 214, { argb: true, id: 'fan-rear', label: 'REAR OUT' });
+    // 1× ID-Cooling PWM black bottom-rear (IN, strut UP)
+    drawFanEdge(l3, 214, 704, 212, 34, { argb: false, strutTop: true, id: 'fan-bot-rear', label: 'ID-COOL PWM (IN)' });
+    // 1× Antec Prizm bottom-front (IN, strut UP, lit red)
+    drawFanEdge(l3, 444, 704, 214, 34, { argb: true, strutTop: true, id: 'fan-bot-front', label: 'ANTEC PRIZM (IN)' });
+
+    // PWM Cables (each distinct color!)
+    // CH1: CPU_FAN (cyan) from cooler top-rear edge
+    addWire(l3, 'M 332 272 Q 368 232 434 226', '#22d3ee', 2.6, 'pwm-cpu');
+    // CH2: CHA_FAN1 (emerald) from top-mid cutout straight down along VRM edge to CHA_FAN1
+    addWire(l3, 'M 366 184 L 366 254 Q 366 320 294 388 L 294 424', '#10b981', 2.8, 'pwm-ch1');
+    pill(l3, 355, 386, 'CH2', '#071b14', '#10b981', '#6ee7b7', 'pwm-ch1', 7.5);
+    // CH3: CHA_FAN2 (electric blue) exiting vertical channel right into CHA_FAN2 below USB 3.0
+    addWire(l3, 'M 564 514 L 536 514', '#3b82f6', 2.9, 'pwm-ch2');
+    pill(l3, 502, 534, 'CH3', '#091529', '#3b82f6', '#93c5fd', 'pwm-ch2', 7.4);
+    // CH4: CHA_FAN3 (silver) short 3 cm jump from ID-Cooling bottom-rear straight up
+    addWire(l3, 'M 378 708 L 396 686', '#cbd5e1', 2.8, 'pwm-ch3');
+    // CH5: AIO_PUMP (orange) hidden route emerging at AIO_PUMP above M.2_1
+    addWire(l3, 'M 476 708 L 476 696 Q 476 672 406 600 L 326 492 L 326 432', '#fb923c', 2.8, 'pwm-aio', { 'stroke-dasharray': '5 3' });
+    pill(l3, 392, 594, 'CH5 AIO_PUMP', '#221206', '#fb923c', '#fdba74', 'pwm-aio', 7.5);
+
+    // ====================================================
+    // LAYER 4: ARGB 5V + SYNC ADD_GEN2 (Plan A vs Plan B)
+    // ====================================================
+    const l4 = el('g', { class: 'layer-group', 'data-layer': '4' }, svg);
+    // ARGB from top fans -> top-front cutout
+    addWire(l4, 'M 470 142 L 470 184', '#ff1e3c', 2.2, 'argb-antec', { class: 'argb-dash' });
+    // ARGB from cooler fan -> top-front cutout
+    addWire(l4, 'M 398 272 Q 446 210 470 186', '#ff1e3c', 2.2, 'argb-antec', { class: 'argb-dash' });
+    // ARGB from bottom-front Antec -> bottom-center cutout towards Hub Antec behind
+    addWire(l4, 'M 526 708 L 526 696', '#ff1e3c', 2.2, 'argb-antec', { class: 'argb-dash' });
+    // Sync wire entering ADD_GEN2 from bottom-center cutout (Plan A or Plan B)
+    const syncA = el('g', { class: 'plan-a-only' }, l4);
+    addWire(syncA, 'M 332 712 Q 308 704 308 688', '#ff1e3c', 2.8, 'argb-sync-a', { class: 'argb-dash' });
+    const syncB = el('g', { class: 'plan-b-only' }, l4);
+    addWire(syncB, 'M 332 712 Q 308 704 308 688', '#ff1e3c', 2.8, 'argb-sync-b', { class: 'argb-dash' });
+
+    // ====================================================
+    // SILHOUETTES: GPU + SE-214-XT COOLER (Toggleable Opaque / X-Ray / Hidden)
+    // ====================================================
+    const sil = el('g', { class: 'sil-group', id: 'f-silhouettes' }, svg);
+    // ID-Cooling SE-214-XT tower + Antec Prizm clip
+    const cooler = el('g', { 'data-id': 'hw-cooler' }, sil);
+    el('rect', { x: 286, y: 274, width: 92, height: 128, rx: 4, fill: '#181d26', stroke: '#64748b', 'stroke-width': 1.8 }, cooler);
+    for (let fy = 282; fy < 398; fy += 8) {
+      el('line', { x1: 290, y1: fy, x2: 374, y2: fy, stroke: '#2c3444', 'stroke-width': 1.5 }, cooler);
+    }
+    el('rect', { x: 378, y: 276, width: 28, height: 124, rx: 4, fill: '#1a1016', stroke: '#ff1e3c', 'stroke-width': 1.8 }, cooler);
+    txt(cooler, 332, 369, 'SE-214-XT', { 'text-anchor': 'middle', 'font-size': 9.2, fill: '#f1f5f9' });
+    txt(cooler, 392, 342, 'ANTEC', { 'text-anchor': 'middle', 'font-size': 8.2, fill: '#ff6b81', transform: 'rotate(-90 392 342)' });
+
+    // Gigabyte RX 6800 XT GAMING OC 16G (286 × 58 mm)
+    const gpu = el('g', { 'data-id': 'hw-gpu' }, sil);
+    el('rect', { x: 168, y: 484, width: 446, height: 92, rx: 5, fill: '#1b2029', stroke: '#94a3b8', 'stroke-width': 2 }, gpu);
+    el('line', { x1: 176, y1: 500, x2: 606, y2: 500, stroke: '#334155', 'stroke-width': 1.5 }, gpu);
+    // GIGABYTE side LED accent
+    el('rect', { x: 318, y: 516, width: 108, height: 12, rx: 2, fill: '#0b0d12', stroke: '#ff1e3c', 'stroke-width': 1.2 }, gpu);
+    txt(gpu, 372, 525.5, 'RX 6800 XT GAMING OC', { 'text-anchor': 'middle', 'font-size': 7.5, fill: '#ff6b81' });
+    // Triple fan grille hint on bottom
+    el('text', { x: 390, y: 558, 'text-anchor': 'middle', class: 'svg-label', fill: '#cbd5e1', 'font-size': 10 }, gpu).textContent = '286 × 118 × 58 mm · Dual BIOS';
+    // Dual 8-pin connectors on top-front edge
+    el('rect', { x: 550, y: 482, width: 22, height: 12, rx: 2, fill: '#0b0d12', stroke: '#f59e0b', 'stroke-width': 1.6 }, gpu);
+    el('rect', { x: 576, y: 482, width: 22, height: 12, rx: 2, fill: '#0b0d12', stroke: '#f59e0b', 'stroke-width': 1.6 }, gpu);
+
+    // ====================================================
+    // LAYER 5: 2× PCIe 6+2 CLEAN ROUTE + ANTI-SAG BRACKET
+    // ====================================================
+    const l5 = el('g', { class: 'layer-group', 'data-layer': '5' }, svg);
+    // 2× independent PCIe emerging from vertical channel straight to GPU (NO dip to bottom fans!)
+    addWire(l5, 'M 556 540 Q 564 510 561 486', '#f59e0b', 5.2, 'cable-pcie');
+    addWire(l5, 'M 562 552 Q 588 518 587 486', '#fbbf24', 5.2, 'cable-pcie');
+    pill(l5, 646, 466, '2× 8p PCIe sep.', '#1c1709', '#f59e0b', '#fcd34d', 'cable-pcie', 7.6);
+    // Anti-sag magnetic stand (exact Photo 1!)
+    const asag = el('g', { 'data-id': 'hw-antisag' }, l5);
+    el('rect', { x: 626, y: 568, width: 24, height: 150, rx: 3, fill: '#1f2430', stroke: '#cbd5e1', 'stroke-width': 1.4 }, asag);
+    el('rect', { x: 618, y: 710, width: 40, height: 10, rx: 2, fill: '#2c3444', stroke: '#94a3b8', 'stroke-width': 1.2 }, asag);
+    el('rect', { x: 608, y: 572, width: 32, height: 8, rx: 2, fill: '#ff1e3c' }, asag);
+    el('circle', { cx: 638, cy: 652, r: 4, fill: '#94a3b8' }, asag);
+    pill(asag, 686, 680, 'ANTI-SAG', '#131720', '#94a3b8', '#f1f5f9', 'hw-antisag', 7.4);
+
+    // ====================================================
+    // LAYER 6: AIRFLOW (5 IN / 4 OUT + CPU) + CLEARANCES
+    // ====================================================
+    const l6 = el('g', { class: 'layer-group', 'data-layer': '6' }, svg);
+    // 3× Side IN (blue arrows moving left from side fans)
+    [206, 412, 618].forEach(y => {
+      el('line', { x1: 726, y1: y, x2: 590, y2: y, stroke: '#38bdf8', 'stroke-width': 4, class: 'air-anim', 'marker-end': 'url(#f-ain)' }, l6);
+    });
+    // 2× Bottom IN (blue arrows straight up into GPU)
+    [320, 548].forEach(x => {
+      el('line', { x1: x, y1: 702, x2: x, y2: 584, stroke: '#38bdf8', 'stroke-width': 4, class: 'air-anim', 'marker-end': 'url(#f-ain)' }, l6);
+    });
+    // CPU flow (←)
+    el('line', { x1: 416, y1: 338, x2: 266, y2: 338, stroke: '#38bdf8', 'stroke-width': 3.5, class: 'air-anim-slow', 'marker-end': 'url(#f-ain)' }, l6);
+    // Rear OUT (red)
+    el('line', { x1: 186, y1: 320, x2: 96, y2: 320, stroke: '#ff1e3c', 'stroke-width': 4.5, class: 'air-anim', 'marker-end': 'url(#f-aout)' }, l6);
+    // 3× Top OUT (red straight up)
+    [297, 515, 733].forEach(x => {
+      el('line', { x1: x, y1: 152, x2: x, y2: 72, stroke: '#ff1e3c', 'stroke-width': 4.2, class: 'air-anim', 'marker-end': 'url(#f-aout)' }, l6);
+    });
+    // Real clearance callouts
+    el('line', { x1: 230, y1: 576, x2: 230, y2: 702, stroke: '#38bdf8', 'stroke-width': 1.4, 'stroke-dasharray': '3 2' }, l6);
+    pill(l6, 230, 626, '~4,5–5 cm', '#081b2a', '#38bdf8', '#bae6fd', 'hw-gpu', 8);
+    el('line', { x1: 616, y1: 530, x2: 850, y2: 530, stroke: '#94a3b8', 'stroke-width': 1.4, 'stroke-dasharray': '3 2' }, l6);
+    pill(l6, 736, 516, '12,4 cm libres', '#11151d', '#94a3b8', '#f1f5f9', 'hw-gpu', 8);
+
+    // ====================================================
+    // LAYER 7: CALLOUT LABELS (Clean Finish)
+    // ====================================================
+    const l7 = el('g', { class: 'layer-group', 'data-layer': '7' }, svg);
+    pill(l7, 310, 774, '0 cm visible · Marcos girados atrás', '#0f172a', '#eab308', '#fef08a', 'cut-vert', 8);
+    // Render PUENTE pill above PCB edge
+    const puenteTop = el('g', { class: 'layer-group', 'data-layer': '0' }, svg);
+    pill(puenteTop, 558, 474, 'PUENTE', '#0f131a', '#475569', '#cbd5e1', 'cut-vert', 6.6);
+  }
+
+  /* =====================================================================
+     5. BUILD REAR SVG (Foto 3 — EXACT MIRROR x_front + x_rear = 984)
+  ===================================================================== */
+  function buildRearSVG() {
+    const svg = document.getElementById('svg-rear');
+    addArrowDefs(svg, 'r');
+
+    // Compass header
+    txt(svg, 114, 42, '← FRENTE GABINETE (3 Fans · Canal 24-pin · HDD)', { 'font-size': 10.6, fill: '#94a3b8' });
+    txt(svg, 882, 42, 'PARTE TRASERA (EPS · PN850M · AAFP) →', { 'text-anchor': 'end', 'font-size': 10.6, fill: '#94a3b8' });
+
+    const ch = el('g', { id: 'r-chassis' }, svg);
+    // Feet
+    el('path', { d: 'M112 925 L130 957 L214 957 L226 925 Z', fill: '#181c24', stroke: '#334155', 'stroke-width': 1.5 }, ch);
+    el('path', { d: 'M770 925 L782 957 L864 957 L882 925 Z', fill: '#181c24', stroke: '#334155', 'stroke-width': 1.5 }, ch);
+    // Outer shell (106..887 mirrored)
+    el('rect', { x: 106, y: 65, width: 781, height: 860, rx: 6, fill: '#12151c', stroke: '#3b4456', 'stroke-width': 2.5 }, ch);
+    // Steel interior wall
+    el('rect', { x: 146, y: 104, width: 710, height: 632, fill: '#181d26', stroke: '#2c3444', 'stroke-width': 1.4 }, ch);
+    // Rear-edge fan opening hint (right side = back of case)
+    el('rect', { x: 834, y: 215, width: 22, height: 220, fill: '#0e1117', stroke: '#2c3444' }, ch);
+
+    // 3× SIDE SHARKOON FANS (LEFT side in Rear View — mirror!)
+    const sideBack = el('g', { id: 'r-side-fans', 'data-id': 'fan-side' }, ch);
+    el('rect', { x: 184, y: 108, width: 218, height: 608, rx: 6, fill: '#0e1117', stroke: '#334155', 'stroke-width': 2 }, sideBack);
+    [206, 412, 618].forEach((cy, i) => {
+      drawFanFrontFace(sideBack, 293, cy, 194, { argb: true, reverse: false, rearStruts: true, hubText: `REV ${i + 1}`, exitCorner: [78, -78], exitColor: '#10b981' });
+    });
+    // Strict keep-clear banner
+    el('rect', { x: 194, y: 702, width: 198, height: 22, rx: 4, fill: 'rgba(16,185,129,0.12)', stroke: '#10b981', 'stroke-width': 1.2 }, sideBack);
+    txt(sideBack, 293, 716.5, 'REJILLA 100% LIBRE DE CABLES', { 'text-anchor': 'middle', 'font-size': 8.2, fill: '#6ee7b7' });
+
+    // Measured Photo 3 Cutouts (exact pixels!)
+    // Top 3 cutouts
+    el('rect', { x: 473, y: 184, width: 83, height: 31, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-top-front' }, ch);
+    el('rect', { x: 576, y: 184, width: 81, height: 31, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-top-mid' }, ch);
+    el('rect', { x: 704, y: 184, width: 72, height: 31, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-top-rear' }, ch);
+    // Vertical channel (2 large openings)
+    el('rect', { x: 414, y: 210, width: 46, height: 246, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-vert' }, ch);
+    el('rect', { x: 414, y: 491, width: 46, height: 190, rx: 4, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.5, 'data-id': 'cut-vert' }, ch);
+    // CPU backplate cutout
+    el('rect', { x: 551, y: 254, width: 226, height: 189, rx: 8, fill: '#0b0e14', stroke: '#475569', 'stroke-width': 1.8 }, ch);
+    txt(ch, 664, 344, 'VENTANA CPU BACKPLATE', { 'text-anchor': 'middle', 'font-size': 10, fill: '#475569' });
+    txt(ch, 664, 360, '(Sin cables cruzando por aquí)', { 'text-anchor': 'middle', 'font-size': 8.5, fill: '#3f4a61' });
+
+    // Bottom cutouts (mirrored: left=PANEL, center=CHA_FAN3/ADD_GEN2, right=AAFP)
+    el('rect', { x: 430, y: 691, width: 129, height: 19, rx: 3, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.3 }, ch);
+    el('rect', { x: 575, y: 691, width: 112, height: 19, rx: 3, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.3 }, ch);
+    el('rect', { x: 698, y: 691, width: 80, height: 19, rx: 3, fill: '#090a0d', stroke: '#475569', 'stroke-width': 1.3 }, ch);
+    pill(ch, 514, 726, 'PANEL / Antec', '#101319', '#475569', '#cbd5e1', 'io-panel', 7.2);
+    pill(ch, 631, 726, 'ADD_GEN2 / CHA3', '#101319', '#475569', '#cbd5e1', 'hdr-addgen2', 7.0);
+    pill(ch, 738, 726, 'AAFP', '#101319', '#2dd4bf', '#99f6e4', 'io-aafp', 7.2);
+
+    // PSU Tunnel (bottom chamber)
+    el('rect', { x: 112, y: 736, width: 769, height: 186, fill: '#0d1016', stroke: '#3b4456', 'stroke-width': 1.8 }, ch);
+    el('line', { x1: 112, y1: 736, x2: 881, y2: 736, stroke: '#475569', 'stroke-width': 2 }, ch);
+    // Mesh floor vent under PSU
+    el('rect', { x: 590, y: 906, width: 256, height: 12, fill: 'url(#r-mesh)', stroke: '#334155' }, ch);
+
+    // ====================================================
+    // LAYER 0: REMOVED GHOSTS + HUBS + PN850M
+    // ====================================================
+    const l0 = el('g', { class: 'layer-group', 'data-layer': '0' }, svg);
+
+    // Ghost 1: 2× SSD 2.5" Brackets REMOVED (label placed cleanly above Hub Antec!)
+    const ssdGhost = el('g', { class: 'removed-ghost', 'data-id': 'rem-ssd' }, l0);
+    [548, 696].forEach(bx => {
+      el('rect', { x: bx, y: 484, width: 124, height: 192, rx: 4, fill: 'rgba(148,163,184,0.04)', stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, ssdGhost);
+    });
+    pill(ssdGhost, 684, 502, '2× BRACKETS SSD 2,5" REMOVIDOS (+5–7 mm)', '#101319', '#64748b', '#cbd5e1', 'rem-ssd', 7.2);
+
+    // Ghost 2: HDD Cage REMOVED (bottom-left! Text shifted right of arrow x=244)
+    const hddGhost = el('g', { class: 'removed-ghost', 'data-id': 'rem-hdd' }, l0);
+    el('rect', { x: 222, y: 786, width: 230, height: 120, rx: 4, fill: 'rgba(56,189,248,0.05)', stroke: '#64748b', 'stroke-width': 1.6, 'stroke-dasharray': '7 4' }, hddGhost);
+    txt(hddGhost, 358, 812, 'JAULA HDD REMOVIDA', { 'text-anchor': 'middle', 'font-size': 8.8, fill: '#cbd5e1' });
+    txt(hddGhost, 358, 827, 'Flujo libre + guardado cables', { 'text-anchor': 'middle', 'font-size': 7.5, fill: '#94a3b8' });
+
+    // Hub 1: Sharkoon Integrated Hub (top center, ports facing DOWN)
+    const h1 = el('g', { 'data-id': 'hub-sharkoon' }, l0);
+    el('rect', { x: 505, y: 110, width: 250, height: 48, rx: 5, fill: '#10211a', stroke: '#10b981', 'stroke-width': 2 }, h1);
+    txt(h1, 630, 130, 'HUB 1 — SHARKOON (4/4 PWM · 4/4 ARGB)', { 'text-anchor': 'middle', 'font-size': 8.5, fill: '#6ee7b7' });
+    txt(h1, 630, 146, 'Puertos ↓  ·  SATA  ·  Sync  ·  Reset/LED', { 'text-anchor': 'middle', 'font-size': 7.5, fill: '#cbd5e1' });
+    // Mini port pins facing down
+    for (let px = 524; px <= 736; px += 21) {
+      el('rect', { x: px, y: 155, width: 8, height: 6, fill: px < 640 ? '#10b981' : '#ff1e3c', opacity: 0.9 }, h1);
+    }
+
+    // Hub 2: Antec Prizm X Controller (centered on flat steel under CPU cutout!)
+    const h2 = el('g', { 'data-id': 'hub-antec' }, l0);
+    el('rect', { x: 604, y: 528, width: 158, height: 84, rx: 6, fill: '#0e192d', stroke: '#3b82f6', 'stroke-width': 2.2 }, h2);
+    txt(h2, 683, 551, 'HUB 2 — ANTEC PRIZM', { 'text-anchor': 'middle', 'font-size': 9, fill: '#93c5fd' });
+    txt(h2, 683, 566, '5/5 ARGB 5V  |  3/5 PWM (Techo)', { 'text-anchor': 'middle', 'font-size': 7.4, fill: '#f1f5f9' });
+    txt(h2, 683, 581, 'SATA → · Doble faz / Velcro', { 'text-anchor': 'middle', 'font-size': 7.2, fill: '#fcd34d' });
+    // Mode/Speed buttons
+    el('circle', { cx: 656, cy: 598, r: 5, fill: '#1e293b', stroke: '#ff1e3c', 'stroke-width': 1.2 }, h2);
+    el('circle', { cx: 710, cy: 598, r: 5, fill: '#1e293b', stroke: '#ff1e3c', 'stroke-width': 1.2 }, h2);
+    txt(h2, 656, 601, 'M', { 'text-anchor': 'middle', 'font-size': 6, fill: '#fff' });
+    txt(h2, 710, 601, 'V', { 'text-anchor': 'middle', 'font-size': 6, fill: '#fff' });
+
+    // PSU DeepCool PN850M (140 mm, bottom-right, fan DOWN)
+    const psu = el('g', { 'data-id': 'hw-psu' }, l0);
+    el('rect', { x: 592, y: 754, width: 254, height: 152, rx: 6, fill: '#1b1d23', stroke: '#f59e0b', 'stroke-width': 2.2 }, psu);
+    txt(psu, 725, 816, 'DeepCool PN850M', { 'text-anchor': 'middle', 'font-size': 12.5, fill: '#f8fafc' });
+    txt(psu, 725, 835, '850 W · 80+ Gold · ATX 3.1', { 'text-anchor': 'middle', 'font-size': 9.2, fill: '#fcd34d' });
+    txt(psu, 725, 853, '140 mm · Ventilador mirando ABAJO ↓', { 'text-anchor': 'middle', 'font-size': 8.2, fill: '#94a3b8' });
+    // Modular connector bank on LEFT side
+    for (let my = 768; my <= 886; my += 23) {
+      el('rect', { x: 584, y: my, width: 12, height: 16, rx: 2, fill: '#090a0d', stroke: '#f59e0b', 'stroke-width': 1.2 }, psu);
+    }
+
+    // ====================================================
+    // LAYER 1: FRONT I/O ROUTING (Rear View)
+    // ====================================================
+    const l1 = el('g', { class: 'layer-group', 'data-layer': '1' }, svg);
+    // USB-C coiled & zipped inside removed HDD bay (shifted right of airflow arrow)
+    const usbcR = el('g', { 'data-id': 'io-usbc' }, l1);
+    el('ellipse', { cx: 358, cy: 866, rx: 38, ry: 17, fill: '#10141c', stroke: '#64748b', 'stroke-width': 2.6, 'stroke-dasharray': '6 4' }, usbcR);
+    el('ellipse', { cx: 358, cy: 866, rx: 26, ry: 10, fill: 'none', stroke: '#475569', 'stroke-width': 1.8 }, usbcR);
+    txt(usbcR, 358, 869, 'USB-C OFF', { 'text-anchor': 'middle', 'font-size': 7.5, fill: '#cbd5e1' });
+    // PANEL (left bottom cutout)
+    addWire(l1, 'M 192 782 Q 200 726 420 718 L 468 700', '#2dd4bf', 3.4, 'io-panel');
+    // USB 3.0 (thick cable up vertical channel)
+    addWire(l1, 'M 218 760 L 424 738 L 434 452', '#2dd4bf', 5.2, 'io-usb3');
+    // AAFP running along bottom tunnel to REAR-RIGHT cutout
+    addWire(l1, 'M 238 776 L 548 770 Q 656 770 738 702', '#2dd4bf', 3.4, 'io-aafp');
+
+    // ====================================================
+    // LAYER 2: PSU MAIN BUNDLES (24-pin, EPS 8-pin RIGHT EDGE, SATA chain)
+    // ====================================================
+    const l2 = el('g', { class: 'layer-group', 'data-layer': '2' }, svg);
+    // 24-pin ATX: left from PN850M -> up vertical channel (flat ribbon!)
+    addWire(l2, 'M 584 780 L 490 780 Q 440 780 440 708 L 440 356 L 424 352', '#f59e0b', 9.5, 'cable-24pin');
+    // EPS 8-pin: STRAIGHT UP far RIGHT REAR EDGE (no crossing Hub Sharkoon!)
+    addWire(l2, 'M 584 804 L 540 804 Q 504 804 504 748 L 814 748 Q 824 748 824 712 L 824 202 Q 824 192 752 196', '#f59e0b', 6.5, 'cable-eps8');
+    pill(l2, 824, 344, 'EPS 8p', '#1c1709', '#f59e0b', '#fcd34d', 'cable-eps8', 7.6);
+    // 1× SATA chain: PN850M -> runs along RIGHT outer side of Hub Antec -> up to Hub Sharkoon
+    addWire(l2, 'M 584 872 L 552 872 L 552 742 L 776 742 Q 786 742 786 720 L 786 592 Q 786 582 762 582', '#fbbf24', 4.2, 'cable-sata');
+    addWire(l2, 'M 762 560 L 786 560 L 786 178 Q 786 164 736 160', '#fbbf24', 3.8, 'cable-sata');
+    pill(l2, 792, 472, 'SATA', '#1c1709', '#fbbf24', '#fef08a', 'cable-sata', 7.2);
+
+    // ====================================================
+    // LAYER 3: PWM 5 CHANNELS IN REAR VIEW
+    // ====================================================
+    const l3 = el('g', { class: 'layer-group', 'data-layer': '3' }, svg);
+    // 3× Antec top PWM -> top-left cutout -> straight down to Hub Antec (3/5 PWM)
+    addWire(l3, 'M 500 198 L 500 472 Q 500 546 604 546', '#3b82f6', 3.6, 'pwm-ch2');
+    addWire(l3, 'M 516 198 L 516 462 Q 516 558 604 558', '#3b82f6', 3, 'pwm-ch2');
+    // Hub Antec PWM sync -> vertical channel -> front CHA_FAN2
+    addWire(l3, 'M 604 574 Q 512 574 468 536 L 444 514', '#3b82f6', 2.8, 'pwm-ch2');
+    // Hub Sharkoon PWM sync -> top-mid cutout -> CHA_FAN1
+    addWire(l3, 'M 616 160 L 616 198', '#10b981', 3.2, 'pwm-ch1');
+    // Antec bottom-front PWM -> left-bottom cutout -> climbs along inner margin to AIO_PUMP
+    addWire(l3, 'M 498 704 Q 506 664 568 620', '#fb923c', 2.6, 'pwm-aio', { 'stroke-dasharray': '5 3' });
+    // ID-Cooling note in center-bottom
+    addWire(l3, 'M 622 702 L 622 694', '#cbd5e1', 3, 'pwm-ch3');
+    // Place CH3 & 24-pin pills cleanly in open steel area above CPU window / left of blue bundle
+    pill(l3, 524, 234, 'CH3 (3× Techo)', '#091529', '#3b82f6', '#93c5fd', 'pwm-ch2', 7.2);
+    pill(l3, 440, 294, '24-pin plano', '#1c1709', '#f59e0b', '#fcd34d', 'cable-24pin', 7.2);
+
+    // ====================================================
+    // LAYER 4: ARGB 5V ROUTES (Rear View — Plan A vs Plan B)
+    // ====================================================
+    const l4 = el('g', { class: 'layer-group', 'data-layer': '4' }, svg);
+    // 5× Antec ARGB (3 techo + CPU from top-left cutout + 1 bottom-front from bottom-left)
+    addWire(l4, 'M 484 198 L 484 480 Q 484 590 604 590', '#ff1e3c', 2.8, 'argb-antec', { class: 'argb-dash' });
+    addWire(l4, 'M 526 704 Q 560 662 604 602', '#ff1e3c', 2.4, 'argb-antec', { class: 'argb-dash' });
+    // 4× Sharkoon ARGB already entering top Hub Sharkoon
+    addWire(l4, 'M 380 128 Q 445 128 505 128', '#ff1e3c', 2.4, 'argb-sharkoon', { class: 'argb-dash' });
+    // PLAN A: Splitter Y joining both hubs -> ADD_GEN2
+    const planA = el('g', { class: 'plan-a-only' }, l4);
+    addWire(planA, 'M 716 160 L 716 208 Q 796 226 796 508 L 762 544', '#ff1e3c', 2.6, 'argb-sync-a', { class: 'argb-dash' });
+    addWire(planA, 'M 664 612 L 664 698', '#ff1e3c', 2.8, 'argb-sync-a', { class: 'argb-dash' });
+    pill(planA, 662, 650, 'Y 5V → ADD_GEN2', '#2b0910', '#ff1e3c', '#ffe4e6', 'argb-sync-a', 7.4);
+    // PLAN B: Hub Antec → ADD_GEN2 | Hub Sharkoon ← Reset/LED button
+    const planB = el('g', { class: 'plan-b-only' }, l4);
+    addWire(planB, 'M 664 612 L 664 698', '#ff1e3c', 2.8, 'argb-sync-b', { class: 'argb-dash' });
+    addWire(planB, 'M 476 700 Q 478 156 544 156', '#ff1e3c', 2.0, 'argb-sync-b', { class: 'argb-dash' });
+    pill(planB, 652, 234, 'Plan B: Reset → Hub1', '#2b0910', '#facc15', '#fef08a', 'argb-sync-b', 7.2);
+
+    // ====================================================
+    // LAYER 5: 2× PCIe 6+2 INDEPENDENT (Rear View)
+    // ====================================================
+    const l5 = el('g', { class: 'layer-group', 'data-layer': '5' }, svg);
+    addWire(l5, 'M 584 826 L 468 826 Q 430 826 430 704 L 430 554', '#f59e0b', 5.2, 'cable-pcie');
+    addWire(l5, 'M 584 848 L 456 848 Q 422 848 422 704 L 422 544', '#fbbf24', 5.2, 'cable-pcie');
+    pill(l5, 502, 840, '2× PCIe 6+2 sep.', '#1c1709', '#f59e0b', '#fcd34d', 'cable-pcie', 7.4);
+
+    // ====================================================
+    // LAYER 6: AIRFLOW NOTE FOR REMOVED HDD BAY (Arrow shifted left of text!)
+    // ====================================================
+    const l6 = el('g', { class: 'layer-group', 'data-layer': '6' }, svg);
+    el('path', { d: 'M 244 902 L 244 746', fill: 'none', stroke: '#38bdf8', 'stroke-width': 4, class: 'air-anim', 'marker-end': 'url(#r-ain)' }, l6);
+    pill(l6, 358, 764, 'Aire libre → Antec INF', '#081b2a', '#38bdf8', '#bae6fd', 'rem-hdd', 7.4);
+    // Side intake hints on left rear
+    [206, 412, 618].forEach(y => {
+      el('line', { x1: 150, y1: y, x2: 184, y2: y, stroke: '#38bdf8', 'stroke-width': 3.5, class: 'air-anim', 'marker-end': 'url(#r-ain)' }, l6);
+    });
+
+    // ====================================================
+    // LAYER 7: ZIP-TIE MARKERS P1–P10 (Nate Gentile Flattening!)
+    // ====================================================
+    const l7 = el('g', { class: 'layer-group', 'data-layer': '7' }, svg);
+    const zips = [
+      ['P1', 428, 224, 'zip-p1'],
+      ['P2', 432, 474, 'zip-p2'],
+      ['P3', 426, 686, 'zip-p3'],
+      ['P4', 506, 174, 'zip-p4'],
+      ['P5', 746, 174, 'zip-p5'],
+      ['P6', 824, 240, 'zip-p6'],
+      ['P7', 626, 460, 'zip-p7'],
+      ['P8', 768, 460, 'zip-p8'],
+      ['P9', 566, 700, 'zip-p9'],
+      ['P10', 358, 898, 'zip-p10']
+    ];
+    zips.forEach(([label, x, y, id]) => {
+      const g = el('g', { 'data-id': id }, l7);
+      el('circle', { cx: x, cy: y, r: 10.5, fill: '#eab308', stroke: '#090a0d', 'stroke-width': 2 }, g);
+      txt(g, x, y + 3.2, label, { 'text-anchor': 'middle', 'font-size': 7.5, fill: '#090a0d' });
+    });
+
+    // Paint-order polish: tuck wires cleanly BEHIND Hub 2 faceplate, SSD removed pill & CH3 pill
+    const l0Top = el('g', { class: 'layer-group', 'data-layer': '0' }, svg);
+    const h2Top = h2.cloneNode(true);
+    l0Top.appendChild(h2Top);
+    const ssdPillTop = el('g', { class: 'removed-ghost', 'data-id': 'rem-ssd' }, l0Top);
+    pill(ssdPillTop, 684, 502, '2× BRACKETS SSD 2,5" REMOVIDOS (+5–7 mm)', '#101319', '#64748b', '#cbd5e1', 'rem-ssd', 7.2);
+    const l3Top = el('g', { class: 'layer-group', 'data-layer': '3' }, svg);
+    pill(l3Top, 524, 234, 'CH3 (3× Techo)', '#091529', '#3b82f6', '#93c5fd', 'pwm-ch2', 7.2);
+    pill(l3Top, 440, 294, '24-pin plano', '#1c1709', '#f59e0b', '#fcd34d', 'cable-24pin', 7.2);
+  }
+
+  /* =====================================================================
+     6. BUILD MINI BIOS Q-FAN CURVE CHART SVG
+  ===================================================================== */
+  function buildCurvesChart() {
+    const svg = document.getElementById('svg-curves');
+    const padL = 44, padR = 16, padT = 14, padB = 26;
+    const W = 640 - padL - padR;
+    const H = 165 - padT - padB;
+    const xOf = temp => padL + ((temp - 20) / 70) * W; // 20..90°C
+    const yOf = pct => padT + (1 - pct / 100) * H;
+
+    // Gridlines
+    [25, 50, 75, 100].forEach(p => {
+      el('line', { x1: padL, y1: yOf(p), x2: 640 - padR, y2: yOf(p), stroke: '#1f2633', 'stroke-width': 1 }, svg);
+      txt(svg, padL - 6, yOf(p) + 3.5, `${p}%`, { 'text-anchor': 'end', 'font-size': 9.5, fill: '#64748b' });
+    });
+    [20, 40, 60, 75, 90].forEach(t => {
+      el('line', { x1: xOf(t), y1: padT, x2: xOf(t), y2: 165 - padB, stroke: '#1b212d', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, svg);
+      txt(svg, xOf(t), 165 - 8, `${t}°C`, { 'text-anchor': 'middle', 'font-size': 9.5, fill: '#64748b' });
+    });
+
+    const curves = [
+      { label: 'CPU_FAN', color: '#22d3ee', pts: [[20,35],[40,38],[60,60],[75,100],[90,100]] },
+      { label: 'CHA_FAN1', color: '#10b981', pts: [[20,40],[40,42],[60,65],[75,85],[90,90]] },
+      { label: 'CHA_FAN2', color: '#3b82f6', pts: [[20,25],[40,26],[60,35],[75,45],[90,48]] },
+      { label: 'CHA_FAN3', color: '#cbd5e1', pts: [[20,45],[40,46],[60,55],[75,65],[90,68]] },
+      { label: 'AIO_PUMP', color: '#fb923c', pts: [[20,45],[40,48],[60,70],[75,85],[90,90]] }
+    ];
+
+    curves.forEach(c => {
+      const d = c.pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xOf(p[0]).toFixed(1)} ${yOf(p[1]).toFixed(1)}`).join(' ');
+      el('path', { d, fill: 'none', stroke: c.color, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+      const last = c.pts[c.pts.length - 1];
+      el('circle', { cx: xOf(last[0]), cy: yOf(last[1]), r: 3, fill: c.color }, svg);
+    });
+  }
+
+  /* =====================================================================
+     7. RENDER UI: WIZARD, FREE LAYERS, BIOS CHECKS, INSPECTOR, INDEX
+  ===================================================================== */
+  function renderWizard() {
+    const s = STEPS[state.step - 1];
+    document.getElementById('step-counter').textContent = `Paso ${state.step} / 8`;
+    const body = document.getElementById('wizard-body');
+
+    const pillsHtml = STEPS.map(st => {
+      const allDone = st.checks.every((_, idx) => !!state.checks[`${st.step}-${idx}`]);
+      const cls = ['step-pill', st.step === state.step ? 'current' : '', allDone ? 'done' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" onclick="goStep(${st.step})" title="${st.title}">${st.step}</button>`;
+    }).join('');
+
+    const checksHtml = s.checks.map((text, idx) => {
+      const key = `${s.step}-${idx}`;
+      const ck = !!state.checks[key];
+      return `<label class="chk-item ${ck ? 'checked' : ''}"><input type="checkbox" ${ck ? 'checked' : ''} onchange="toggleCheck('${key}')"><span>${text}</span></label>`;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="progress-wrap"><div class="progress-bar" style="width:${(state.step / 8) * 100}%"></div></div>
+      <div class="step-pills">${pillsHtml}</div>
+      <div class="step-nav">
+        <button class="btn sm" type="button" onclick="goStep(${state.step - 1})" ${state.step === 1 ? 'disabled' : ''}>← Anterior</button>
+        <span class="mono" style="font-size:10.5px;color:var(--muted)">Capa activa: C${s.layer}</span>
+        <button class="btn sm" type="button" onclick="goStep(${state.step + 1})" ${state.step === 8 ? 'disabled' : ''}>Siguiente →</button>
+      </div>
+      <h3 class="step-title">${s.title}</h3>
+      <p class="step-desc">${s.desc}</p>
+      <div class="checklist">${checksHtml}</div>
+    `;
+  }
+
+  function renderLayerCheckboxes() {
+    const box = document.getElementById('layer-checkboxes');
+    box.innerHTML = LAYERS.map(l => `
+      <label class="layer-row">
+        <input type="checkbox" ${state.layersOn[l.id] ? 'checked' : ''} onchange="toggleLayer(${l.id}, this.checked)">
+        <span class="layer-num">${l.code}</span>
+        <span>${l.title}</span>
+      </label>
+    `).join('');
+  }
+
+  function renderBiosChecks() {
+    const box = document.getElementById('bios-checklist');
+    box.innerHTML = BIOS_CHECKS.map(b => {
+      const ck = !!state.biosChecks[b.id];
+      return `<label class="chk-item ${ck ? 'checked' : ''}"><input type="checkbox" ${ck ? 'checked' : ''} onchange="toggleBiosCheck('${b.id}')"><span>${b.text}</span></label>`;
+    }).join('');
+  }
+
+  function renderInspector() {
+    const activeId = state.pinnedId || state.hoverId;
+    const body = document.getElementById('inspector-body');
+    const st = document.getElementById('insp-state');
+    const unpin = document.getElementById('btn-unpin');
+
+    unpin.classList.toggle('hidden', !state.pinnedId);
+    document.body.classList.toggle('has-selection', !!activeId);
+
+    // Clear and apply highlight across BOTH SVGs simultaneously
+    document.querySelectorAll('.is-highlighted').forEach(n => n.classList.remove('is-highlighted'));
+    if (activeId) {
+      document.querySelectorAll(`[data-id="${activeId}"]`).forEach(n => n.classList.add('is-highlighted'));
+    }
+
+    if (!activeId || !ITEMS[activeId]) {
+      st.textContent = 'Hover / Clic';
+      st.style.color = '';
+      body.innerHTML = `<div class="insp-empty">Pasá el mouse o tocá cualquier <strong>cable, pasacables, ojal, hub, ventilador o header</strong> en cualquiera de las dos vistas para ver su origen, ruta exacta, destino y truco de prolijidad Nate Gentile.</div>`;
+      return;
+    }
+
+    const it = ITEMS[activeId];
+    st.textContent = state.pinnedId ? 'Fijado (Pin)' : 'Vista previa';
+    st.style.color = state.pinnedId ? '#ff6b81' : '';
+
+    body.innerHTML = `
+      <div class="insp-badge" style="color:${it.color}">● ${it.cat}</div>
+      <h3 class="insp-title">${it.name}</h3>
+      <div class="insp-grid">
+        <div class="insp-row"><div class="insp-k">Origen</div><div class="insp-v">${it.origin}</div></div>
+        <div class="insp-row"><div class="insp-k">Pasacables / Ruta Exacta</div><div class="insp-v">${it.route}</div></div>
+        <div class="insp-row"><div class="insp-k">Destino (Header / Puerto)</div><div class="insp-v">${it.dest}</div></div>
+      </div>
+      ${it.tip ? `<div class="insp-tip"><strong>Truco Nate Gentile:</strong> ${it.tip}</div>` : ''}
+      ${it.warn ? `<div class="insp-warn"><strong>Advertencia:</strong> ${it.warn}</div>` : ''}
+    `;
+  }
+
+  function renderIndex() {
+    const q = (document.getElementById('idx-search').value || '').trim().toLowerCase();
+    const list = document.getElementById('idx-list');
+    const entries = Object.entries(ITEMS).filter(([id, it]) => {
+      if (!q) return true;
+      return `${id} ${it.name} ${it.cat} ${it.dest} ${it.route}`.toLowerCase().includes(q);
+    });
+    document.getElementById('idx-count').textContent = entries.length;
+    list.innerHTML = entries.map(([id, it]) => `
+      <button type="button" class="idx-btn ${state.pinnedId === id ? 'active' : ''}" onclick="selectItem('${id}')">
+        <span style="display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+          <i class="idx-dot" style="background:${it.color}"></i>
+          <span style="overflow:hidden;text-overflow:ellipsis">${it.name}</span>
+        </span>
+        <span class="mono" style="font-size:10px;color:var(--dim)">C${it.layer}</span>
+      </button>
+    `).join('');
+  }
+
+  function applyLayers() {
+    document.querySelectorAll('.layer-group').forEach(g => {
+      const l = Number(g.getAttribute('data-layer'));
+      g.classList.remove('layer-off', 'layer-dim', 'layer-focus');
+      if (state.mode === 'wizard') {
+        const cur = state.step - 1;
+        if (l === cur) g.classList.add('layer-focus');
+        else if (l < cur) g.classList.add('layer-dim');
+        else g.classList.add('layer-off');
+      } else {
+        if (state.layersOn[l]) g.classList.add('layer-focus');
+        else g.classList.add('layer-off');
+      }
+    });
+  }
+
+  /* =====================================================================
+     8. PUBLIC ACTIONS
+  ===================================================================== */
+  window.setView = v => {
+    state.view = v;
+    ['front', 'rear', 'dual'].forEach(k => document.getElementById(`view-${k}`).classList.toggle('active', k === v));
+    const grid = document.getElementById('svg-grid');
+    grid.classList.toggle('mode-dual', v === 'dual');
+    document.getElementById('card-front').classList.toggle('hidden', v === 'rear');
+    document.getElementById('card-rear').classList.toggle('hidden', v === 'front');
+    resetZoom();
+  };
+
+  window.setMode = m => {
+    state.mode = m;
+    document.getElementById('mode-wizard').classList.toggle('active', m === 'wizard');
+    document.getElementById('mode-layers').classList.toggle('active', m === 'layers');
+    document.getElementById('wizard-panel').classList.toggle('hidden', m !== 'wizard');
+    document.getElementById('layers-panel').classList.toggle('hidden', m !== 'layers');
+    applyLayers();
+  };
+
+  window.goStep = n => {
+    if (n < 1 || n > 8) return;
+    state.step = n;
+    // Automatically show silhouettes subtly or solid at GPU step
+    if (n === 6 && state.sil === 'hidden') setSil('xray');
+    if (n === 8 && state.view === 'front') setView('dual');
+    saveState();
+    renderWizard();
+    applyLayers();
+  };
+
+  window.toggleCheck = key => {
+    state.checks[key] = !state.checks[key];
+    saveState();
+    renderWizard();
+  };
+
+  window.toggleBiosCheck = key => {
+    state.biosChecks[key] = !state.biosChecks[key];
+    saveState();
+    renderBiosChecks();
+  };
+
+  window.toggleLayer = (id, checked) => {
+    state.layersOn[id] = checked;
+    applyLayers();
+  };
+
+  window.quickFilter = preset => {
+    setMode('layers');
+    if (preset === 'all') state.layersOn = [true,true,true,true,true,true,true,true];
+    if (preset === 'pwm') state.layersOn = [true,false,false,true,false,false,false,false];
+    if (preset === 'argb') state.layersOn = [true,false,false,false,true,false,false,false];
+    if (preset === 'psu') state.layersOn = [true,false,true,false,false,true,false,false];
+    if (preset === 'air') state.layersOn = [true,false,false,true,false,false,true,false];
+    if (preset === 'nate') {
+      state.layersOn = [true,true,true,true,true,true,false,true];
+      if (state.view === 'front') setView('rear');
+    }
+    renderLayerCheckboxes();
+    applyLayers();
+  };
+
+  window.setSil = s => {
+    state.sil = s;
+    document.body.setAttribute('data-sil', s);
+    ['opaque', 'xray', 'hidden'].forEach(k => document.getElementById(`sil-${k}`).classList.toggle('active', k === s));
+  };
+
+  window.toggleRemoved = () => {
+    state.removed = !state.removed;
+    document.body.setAttribute('data-removed', state.removed ? 'on' : 'off');
+    const b = document.getElementById('btn-removed');
+    b.classList.toggle('active', state.removed);
+    b.textContent = `Piezas Removidas: ${state.removed ? 'ON' : 'OFF'}`;
+  };
+
+  window.setPlan = p => {
+    state.plan = p;
+    document.body.setAttribute('data-plan', p);
+    document.getElementById('plan-a').classList.toggle('active', p === 'a');
+    document.getElementById('plan-b').classList.toggle('active', p === 'b');
+    saveState();
+    if (state.pinnedId === 'argb-sync-a' && p === 'b') state.pinnedId = 'argb-sync-b';
+    if (state.pinnedId === 'argb-sync-b' && p === 'a') state.pinnedId = 'argb-sync-a';
+    renderInspector();
+  };
+
+  window.selectItem = id => {
+    state.pinnedId = (state.pinnedId === id) ? null : id;
+    if (state.pinnedId && ITEMS[id]) {
+      // Ensure layer is visible if hidden
+      const l = ITEMS[id].layer;
+      if (state.mode === 'wizard' && state.step - 1 < l) goStep(l + 1);
+      if (state.mode === 'layers' && !state.layersOn[l]) {
+        state.layersOn[l] = true;
+        renderLayerCheckboxes();
+        applyLayers();
+      }
+    }
+    renderInspector();
+    renderIndex();
+  };
+
+  window.clearSelection = () => {
+    state.pinnedId = null;
+    state.hoverId = null;
+    renderInspector();
+    renderIndex();
+  };
+
+  window.resetProgress = () => {
+    if (!confirm('¿Reiniciar todos los checklists de armado y BIOS?')) return;
+    state.checks = {};
+    state.biosChecks = {};
+    state.step = 1;
+    saveState();
+    renderWizard();
+    renderBiosChecks();
+    applyLayers();
+  };
+
+  /* Zoom & Pan */
+  const vp = document.getElementById('viewport');
+  const vpInner = document.getElementById('vp-inner');
+
+  function applyTransform() {
+    vpInner.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+    document.getElementById('zoom-val').textContent = `${Math.round(state.zoom * 100)}%`;
+  }
+
+  window.zoomStep = delta => {
+    state.zoom = Math.min(3.2, Math.max(0.75, +(state.zoom + delta).toFixed(2)));
+    applyTransform();
+  };
+
+  window.resetZoom = () => {
+    state.zoom = 1; state.panX = 0; state.panY = 0;
+    applyTransform();
+  };
+
+  let dragging = false, startX = 0, startY = 0, moved = false;
+  vp.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    dragging = true; moved = false;
+    startX = e.clientX - state.panX;
+    startY = e.clientY - state.panY;
+    vp.classList.add('dragging');
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const nx = e.clientX - startX, ny = e.clientY - startY;
+    if (Math.abs(nx - state.panX) > 4 || Math.abs(ny - state.panY) > 4) moved = true;
+    if (moved) { state.panX = nx; state.panY = ny; applyTransform(); }
+  });
+  window.addEventListener('pointerup', () => {
+    dragging = false;
+    vp.classList.remove('dragging');
+  });
+  vp.addEventListener('wheel', e => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    zoomStep(e.deltaY < 0 ? 0.15 : -0.15);
+  }, { passive: false });
+
+  /* Delegate hover & click on both SVGs */
+  ['svg-front', 'svg-rear'].forEach(svgId => {
+    const svg = document.getElementById(svgId);
+    svg.addEventListener('pointerover', e => {
+      const target = e.target.closest('[data-id]');
+      if (!target) return;
+      const id = target.getAttribute('data-id');
+      if (ITEMS[id] && state.hoverId !== id) {
+        state.hoverId = id;
+        if (!state.pinnedId) renderInspector();
+      }
+    });
+    svg.addEventListener('pointerout', e => {
+      if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('[data-id]')) {
+        state.hoverId = null;
+        if (!state.pinnedId) renderInspector();
+      }
+    });
+    svg.addEventListener('click', e => {
+      if (moved) return;
+      const target = e.target.closest('[data-id]');
+      if (!target) { clearSelection(); return; }
+      const id = target.getAttribute('data-id');
+      if (ITEMS[id]) {
+        e.stopPropagation();
+        state.pinnedId = (state.pinnedId === id) ? null : id;
+        renderInspector();
+        renderIndex();
+      }
+    });
+  });
+
+  /* Init */
+  loadState();
+  document.body.setAttribute('data-plan', state.plan);
+  document.getElementById('plan-a').classList.toggle('active', state.plan === 'a');
+  document.getElementById('plan-b').classList.toggle('active', state.plan === 'b');
+
+  buildFrontSVG();
+  buildRearSVG();
+  buildCurvesChart();
+  renderWizard();
+  renderLayerCheckboxes();
+  renderBiosChecks();
+  renderIndex();
+  renderInspector();
+  applyLayers();
+})();
+</script>
+</body>
+</html>
